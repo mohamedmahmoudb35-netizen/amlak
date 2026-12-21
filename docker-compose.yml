@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      # لا توجد قيم افتراضية للأسرار عمدًا: إن لم تُضبط في .env يرفض Docker التشغيل
+      DATABASE_URL: postgres://amlak:${DB_PASSWORD:?اضبط DB_PASSWORD في ملف .env}@db:5432/amlak
+      SESSION_SECRET: ${SESSION_SECRET:?اضبط SESSION_SECRET في ملف .env}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?اضبط ADMIN_PASSWORD في ملف .env}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: amlak
+      POSTGRES_USER: amlak
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?اضبط DB_PASSWORD في ملف .env}
+    volumes:
+      - amlak_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U amlak -d amlak"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  amlak_db:

@@ -1,0 +1,20 @@
+{
+  "name": "amlak-property-manager",
+  "version": "2.0.0",
+  "description": "برنامج إدارة عقارات وإيجارات ويب مستقل — Node.js + PostgreSQL + Docker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

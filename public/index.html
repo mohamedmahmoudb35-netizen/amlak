@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>أملاك | إدارة العقارات والإيجارات</title>
+<style>
+/* ================= نظام التصميم ================= */
+:root{
+  --green-950:#062e2a; --green-900:#0a3f3a; --green-800:#0b4f4a; --green-700:#0e6b63;
+  --green-600:#128577; --green-100:#d9efe9; --green-50:#eef7f4;
+  --gold-600:#9a6b14; --gold-500:#c19a3d; --gold-100:#f7ecd2;
+  --mint:#dff3ee; --bg:#f3f7f5; --surface:#ffffff; --surface-2:#f8fbfa;
+  --ink:#16302c; --ink-2:#3d5a54; --muted:#5f7a73; --border:#d9e6e1; --border-strong:#bcd2ca;
+  --red:#b3261e; --red-bg:#fdecea; --amber:#8a5a00; --amber-bg:#fdf1d7;
+  --blue:#175e8c; --blue-bg:#e3f0f8; --purple:#5b3a8c; --purple-bg:#eee7f8;
+  --gray:#4c5a56; --gray-bg:#edf1ef;
+  --r-sm:9px; --r:13px; --r-lg:18px; --r-xl:24px;
+  --shadow-sm:0 1px 2px rgba(6,46,42,.06),0 1px 6px rgba(6,46,42,.05);
+  --shadow:0 4px 14px rgba(6,46,42,.08),0 1px 4px rgba(6,46,42,.06);
+  --shadow-lg:0 22px 55px rgba(6,46,42,.22),0 4px 14px rgba(6,46,42,.14);
+  --focus:0 0 0 3px rgba(193,154,61,.45);
+  --font:"Segoe UI","Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:var(--green-100)}
+h1,h2,h3{line-height:1.3;color:var(--green-950)}
+h2{font-size:22px;margin:0 0 6px} h3{font-size:18px;margin:0 0 12px}
+a{color:var(--green-700);font-weight:600}
+button{font-family:inherit;cursor:pointer}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--gold-500);outline-offset:2px;border-radius:6px}
+.muted{color:var(--muted)} .red{color:var(--red)} .green{color:var(--green-700)} .gold{color:var(--gold-600)}
+.small{font-size:14px} .big{font-size:29px;font-weight:800;line-height:1.25;color:var(--green-950)}
+.ltr{direction:ltr;unicode-bidi:embed}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
+.ic.sm{width:16px;height:16px} .ic.lg{width:26px;height:26px}
+
+/* ================= الأزرار ================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green-800);color:#fff;
+  border:1.5px solid var(--green-800);border-radius:var(--r);padding:11px 20px;font-size:16px;font-weight:700;
+  text-decoration:none;min-height:47px;transition:background .15s,transform .05s,box-shadow .15s;box-shadow:var(--shadow-sm)}
+.btn:hover{background:var(--green-700);border-color:var(--green-700)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{box-shadow:var(--focus);outline:none}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.light{background:var(--surface);color:var(--green-800);border-color:var(--border-strong)}
+.btn.light:hover{background:var(--green-50);border-color:var(--green-600)}
+.btn.gold{background:var(--gold-500);border-color:var(--gold-500);color:#2b1f04}
+.btn.gold:hover{background:#ad8834;border-color:#ad8834}
+.btn.danger{background:var(--surface);color:var(--red);border-color:#e5b3b0}
+.btn.danger:hover{background:var(--red-bg)}
+.btn.danger-solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.danger-solid:hover{background:#96201a}
+.btn.small{padding:7px 13px;font-size:14.5px;border-radius:var(--r-sm);min-height:38px;gap:6px}
+.btn.block{width:100%;padding:14px}
+.spinner{width:17px;height:17px;flex:none;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);
+  border-top-color:currentColor;animation:spin .7s linear infinite}
+.btn.light .spinner,.btn.danger .spinner{border-color:rgba(11,79,74,.2);border-top-color:var(--green-800)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= الحقول ================= */
+label{display:block;font-weight:700;margin:0 0 6px;font-size:15.5px;color:var(--ink-2)}
+label .req{color:var(--red)}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--border-strong);border-radius:var(--r);
+  font-size:16.5px;font-family:inherit;background:var(--surface);color:var(--ink);min-height:47px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:unset;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--green-600)}
+input:focus,select:focus,textarea:focus{border-color:var(--green-700);box-shadow:var(--focus);outline:none}
+input.invalid,select.invalid,textarea.invalid{border-color:var(--red);background:#fffafa}
+input:disabled,select:disabled{background:var(--gray-bg);color:var(--muted);cursor:not-allowed}
+input[type=file]{padding:9px 13px}
+input[type=checkbox]{width:20px;height:20px;min-height:unset;accent-color:var(--green-800);vertical-align:-4px;margin-inline-end:7px}
+.field{margin-bottom:14px}
+.field .hint{font-size:13.5px;color:var(--muted);margin-top:5px}
+.field .ferr{display:none;font-size:14px;color:var(--red);font-weight:600;margin-top:5px}
+.field .ferr.on{display:flex;gap:5px;align-items:center}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.formgrid .field.full{grid-column:1/-1}
+details.extra{border:1px dashed var(--border-strong);border-radius:var(--r);padding:6px 16px 4px;margin:4px 0 16px;background:var(--surface-2)}
+details.extra summary{cursor:pointer;color:var(--green-800);font-weight:700;padding:9px 0;list-style:none;display:flex;align-items:center;gap:7px}
+details.extra summary::-webkit-details-marker{display:none}
+details.extra summary .chev{transition:transform .2s}
+details.extra[open ] summary .chev{transform:rotate(180deg)}
+
+/* ================= البطاقات والجداول ================= */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;
+  margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.card > h3{display:flex;align-items:center;gap:9px}
+.card > h3 .ic{color:var(--green-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px;margin-bottom:16px}
+.grid .card{margin-bottom:0}
+.stat{position:relative;overflow:hidden;padding:18px 20px}
+.stat::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--green-600)}
+.stat.warn::before{background:var(--gold-500)} .stat.bad::before{background:var(--red)} .stat.info::before{background:var(--blue)}
+.stat .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.stat .icobox{width:42px;height:42px;border-radius:12px;background:var(--green-50);color:var(--green-800);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.stat.warn .icobox{background:var(--gold-100);color:var(--gold-600)}
+.stat.bad .icobox{background:var(--red-bg);color:var(--red)}
+.stat.info .icobox{background:var(--blue-bg);color:var(--blue)}
+.stat .lbl{color:var(--ink-2);font-weight:700;font-size:15px}
+.stat .sub{font-size:14px;color:var(--muted);margin-top:4px}
+.progress{height:9px;background:var(--green-100);border-radius:99px;overflow:hidden;margin-top:10px}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--green-600),var(--green-800));border-radius:99px;transition:width .5s}
+.tablewrap{overflow:auto;max-height:660px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{padding:11px 13px;border-bottom:1px solid var(--border);text-align:right;vertical-align:middle}
+thead th{position:sticky;top:0;z-index:2;background:var(--green-50);color:var(--green-900);font-size:14.5px;
+  font-weight:800;border-bottom:2px solid var(--border-strong);white-space:nowrap}
+tbody tr{transition:background .12s}
+tbody tr:hover{background:var(--green-50)}
+tbody tr:last-child td{border-bottom:0}
+td .sub{font-size:13.5px;color:var(--muted)}
+.actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+tr.flash td, .card.flash{animation:flash 2.2s ease}
+@keyframes flash{0%,55%{background:var(--gold-100)}100%{background:transparent}}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:99px;background:var(--green-100);
+  color:var(--green-900);font-weight:700;font-size:13.5px;white-space:nowrap}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.badge.red{background:var(--red-bg);color:var(--red)} .badge.amber{background:var(--amber-bg);color:var(--amber)}
+.badge.gray{background:var(--gray-bg);color:var(--gray)} .badge.blue{background:var(--blue-bg);color:var(--blue)}
+.badge.gold{background:var(--gold-100);color:var(--gold-600)} .badge.purple{background:var(--purple-bg);color:var(--purple)}
+.badge.plain::before{display:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .grow{flex:1;min-width:190px}
+.toolbar select{width:auto;min-width:165px}
+.toolbar .chk{display:inline-flex;align-items:center;gap:2px;font-weight:600;color:var(--ink-2);margin:0;
+  background:var(--surface);border:1.5px solid var(--border-strong);border-radius:var(--r);padding:10px 14px;min-height:47px;cursor:pointer}
+.searchwrap{position:relative}
+.searchwrap .ic{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.searchwrap input{padding-inline-start:42px}
+.empty{text-align:center;padding:34px 18px;color:var(--muted)}
+.empty .icobox{width:62px;height:62px;margin:0 auto 12px;border-radius:18px;background:var(--green-50);
+  color:var(--green-700);display:flex;align-items:center;justify-content:center}
+.empty .icobox .ic{width:30px;height:30px}
+.empty b{display:block;color:var(--ink-2);font-size:17.5px;margin-bottom:4px}
+.empty p{margin:0 0 16px}
+.skel{border-radius:var(--r);background:linear-gradient(100deg,#e7efec 40%,#f4f9f7 50%,#e7efec 60%);
+  background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.skel-line{height:17px;margin-bottom:11px}
+.errbox{display:flex;gap:12px;align-items:flex-start;background:var(--red-bg);border:1px solid #efc4c1;
+  color:#7c1d18;border-radius:var(--r-lg);padding:18px 20px}
+.errbox .ic{color:var(--red);margin-top:2px}
+
+/* وحدات الإشغال */
+.units{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 4px}
+.unitbtn{border:1.8px solid var(--green-800);background:var(--green-800);color:#fff;border-radius:11px;
+  padding:10px 13px;font-weight:800;min-width:66px;min-height:47px;font-size:15.5px;transition:transform .1s,box-shadow .15s}
+.unitbtn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.unitbtn.free{background:var(--surface);color:var(--green-800)}
+.unitbtn.reserved{background:var(--amber-bg);color:var(--amber);border-color:var(--gold-500)}
+.unitbtn.maint{background:var(--purple-bg);color:var(--purple);border-color:var(--purple)}
+.unitbtn small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px;border:1.5px solid var(--green-800)}
+.listrow{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--border)}
+.listrow:last-child{border-bottom:0}
+.listrow .grow{flex:1;min-width:0}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--green-100);color:var(--green-900);
+  display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:17px}
+
+/* ================= التخطيط والتنقل ================= */
+#app{display:none;min-height:100vh}
+aside{position:fixed;top:0;right:0;width:264px;height:100dvh;background:var(--green-950);color:#e7f2ef;
+  padding:20px 14px;overflow-y:auto;z-index:60;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 10px 18px;border-bottom:1px solid rgba(255,255,255,.13);margin-bottom:14px}
+.brand .mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(140deg,var(--green-600),var(--green-800));
+  border:1.5px solid rgba(193,154,61,.65);display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.brand b{font-size:23px;display:block;line-height:1.2;color:#fff}
+.brand span{font-size:13px;color:#a9c8c0}
+.navbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:none;border:0;color:#cfe4de;
+  padding:12.5px 14px;font-size:16.5px;font-weight:600;border-radius:12px;min-height:49px;transition:background .15s,color .15s}
+.navbtn .ic{color:#8fb8ad}
+.navbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+.navbtn.active{background:linear-gradient(120deg,var(--green-700),var(--green-800));color:#fff;box-shadow:var(--shadow-sm)}
+.navbtn.active .ic{color:var(--gold-500)}
+.sidefoot{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.13)}
+.usercard{display:flex;gap:11px;align-items:center;padding:8px 12px 14px}
+.usercard .avatar{background:rgba(193,154,61,.22);color:var(--gold-100);border:1.5px solid rgba(193,154,61,.6)}
+.usercard b{display:block;color:#fff;line-height:1.3}
+.usercard span{font-size:13px;color:#a9c8c0}
+#scrim{display:none;position:fixed;inset:0;background:rgba(6,46,42,.5);z-index:55;backdrop-filter:blur(2px)}
+main{margin-right:264px;padding:24px 28px 40px;max-width:1320px}
+.topbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.topbar .titles{flex:0 1 auto}
+.topbar h1{margin:0;font-size:27px}
+.topbar .subtitle{color:var(--muted);font-size:14.5px}
+#menuBtn{display:none}
+.searchbox{flex:1;min-width:230px;position:relative}
+#searchResults{position:absolute;top:calc(100% + 7px);right:0;left:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);z-index:70;display:none;max-height:400px;overflow:auto;padding:6px}
+#searchResults .sr-item{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:11px;cursor:pointer}
+#searchResults .sr-item .icobox{width:38px;height:38px;border-radius:10px;background:var(--green-50);color:var(--green-800);
+  display:flex;align-items:center;justify-content:center;flex:none}
+#searchResults .sr-item b{display:block;line-height:1.35}
+#searchResults .sr-item span{font-size:13.5px;color:var(--muted)}
+#searchResults .sr-item.sel{background:var(--green-50);outline:2px solid var(--green-100)}
+#searchResults .sr-note{padding:16px;text-align:center;color:var(--muted)}
+#bottombar{display:none}
+
+/* ================= تسجيل الدخول ================= */
+#login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(900px 520px at 85% -10%,#14594f 0,transparent 60%),
+             radial-gradient(700px 480px at 0% 110%,#0e6b63 0,transparent 55%),var(--green-950)}
+#login .card{width:100%;max-width:430px;padding:36px 34px;border-radius:var(--r-xl);box-shadow:var(--shadow-lg);margin:0}
+#login .logo{text-align:center;margin-bottom:6px}
+#login .logo .mark{width:72px;height:72px;margin:0 auto 12px;border-radius:20px;color:#fff;
+  background:linear-gradient(140deg,var(--green-600),var(--green-900));border:2px solid rgba(193,154,61,.7);
+  display:flex;align-items:center;justify-content:center}
+#login .logo .mark .ic{width:38px;height:38px}
+#login .logo b{font-size:34px;color:var(--green-950);display:block;line-height:1.2}
+#login .logo span{color:var(--muted);font-size:15px}
+.passwrap{position:relative}
+.passwrap input{padding-inline-end:48px}
+.passwrap .eye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:0;
+  color:var(--muted);width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.passwrap .eye:hover{color:var(--green-800);background:var(--green-50)}
+#li-err{display:none;background:var(--red-bg);color:var(--red);border-radius:11px;padding:11px 14px;font-weight:600;margin:0 0 14px}
+#li-err.on{display:flex;gap:8px;align-items:center}
+
+/* ================= النوافذ والتنبيهات ================= */
+.modal{position:fixed;inset:0;background:rgba(6,46,42,.55);display:none;align-items:flex-start;justify-content:center;
+  z-index:90;overflow-y:auto;padding:22px 14px 40px;backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.modal .box{position:relative;background:var(--surface);border-radius:var(--r-xl);width:100%;max-width:620px;
+  padding:28px;margin:auto;box-shadow:var(--shadow-lg);animation:pop .18s ease}
+.modal .box.wide{max-width:900px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.modal .mhead{display:flex;gap:13px;align-items:flex-start;margin-bottom:18px;padding-inline-end:38px}
+.modal .mhead .icobox{width:48px;height:48px;border-radius:14px;background:var(--green-50);color:var(--green-800);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.modal .mhead .icobox.danger{background:var(--red-bg);color:var(--red)}
+.modal .mhead p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+#modalClose{position:absolute;top:16px;inset-inline-end:16px;width:40px;height:40px;border-radius:11px;border:0;
+  background:var(--gray-bg);color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+#modalClose:hover{background:var(--red-bg);color:var(--red)}
+.mfoot{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.mfoot .btn{flex:1;min-width:130px;padding:13px}
+.draftchip{display:none;align-items:center;gap:9px;background:var(--gold-100);color:#6b4d0d;border-radius:11px;
+  padding:10px 14px;font-size:14.5px;font-weight:600;margin-bottom:16px}
+.draftchip.on{display:flex}
+.draftchip button{background:none;border:0;color:var(--red);font-weight:800;font-size:14.5px;padding:4px 6px}
+.previewbox{background:var(--green-50);border:1.5px solid var(--green-100);border-radius:var(--r-lg);padding:16px 18px;margin:6px 0 16px}
+.previewbox h4{margin:0 0 10px;font-size:16px;color:var(--green-900);display:flex;gap:8px;align-items:center}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kv .k{font-size:13.5px;color:var(--muted);font-weight:700}
+.kv .v{font-size:19px;font-weight:800;color:var(--green-950)}
+.quickpanel{border:1.5px dashed var(--gold-500);background:#fffdf6;border-radius:var(--r-lg);padding:16px;margin:-4px 0 16px;display:none}
+.quickpanel.on{display:block}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{margin:0;cursor:pointer;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:unset}
+.seg .pill{display:inline-flex;align-items:center;gap:7px;border:1.8px solid var(--border-strong);border-radius:99px;
+  padding:10px 18px;font-weight:700;color:var(--ink-2);background:var(--surface);min-height:47px;transition:all .15s}
+.seg input:checked + .pill{background:var(--green-800);border-color:var(--green-800);color:#fff}
+.seg input:focus-visible + .pill{box-shadow:var(--focus)}
+.chipbtn{border:1.8px solid var(--green-600);background:var(--green-50);color:var(--green-900);border-radius:99px;
+  padding:8px 17px;font-weight:800;font-size:15px;min-height:42px}
+.chipbtn:hover{background:var(--green-100)}
+.fileprev{margin-top:12px;display:none}
+.fileprev.on{display:block}
+.fileprev img{max-width:100%;max-height:260px;border-radius:var(--r);border:1px solid var(--border);display:block}
+#toasts{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);z-index:120;
+  display:flex;flex-direction:column;gap:10px;align-items:center;width:min(480px,calc(100vw - 28px))}
+.toast{display:flex;gap:11px;align-items:flex-start;width:100%;background:var(--green-950);color:#eaf5f1;
+  padding:14px 17px;border-radius:15px;font-weight:600;box-shadow:var(--shadow-lg);animation:toastin .22s ease;
+  border-inline-start:5px solid var(--green-600)}
+.toast.error{background:#5c1512;border-inline-start-color:#e5736d}
+.toast.info{border-inline-start-color:var(--gold-500)}
+.toast .ic{margin-top:2px;color:#7fd1bd} .toast.error .ic{color:#ffb3ad} .toast.info .ic{color:var(--gold-500)}
+.toast button{background:none;border:0;color:inherit;opacity:.75;padding:2px;display:flex}
+@keyframes toastin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.receipt{border:2px dashed var(--border-strong);border-radius:var(--r-lg);padding:24px;text-align:center;background:var(--surface-2)}
+.receipt .rnum{font-size:27px;font-weight:900;color:var(--green-900)}
+.receipt table{margin-top:14px;text-align:right}
+.receipt td:first-child{color:var(--muted);font-weight:700;width:42%}
+.permgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.permgrid label{margin:0;display:flex;align-items:center;gap:4px;border:1.5px solid var(--border);border-radius:12px;
+  padding:11px 13px;font-weight:600;cursor:pointer;min-height:49px}
+.permgrid label:hover{border-color:var(--green-600);background:var(--green-50)}
+
+/* ================= التجاوب ================= */
+@media(max-width:1020px){
+  aside{transform:translateX(105%);transition:transform .25s ease;width:280px;box-shadow:var(--shadow-lg)}
+  aside.open{transform:none}
+  main{margin-right:0;padding:18px 16px 104px}
+  #menuBtn{display:inline-flex}
+  #bottombar{display:flex;position:fixed;bottom:0;right:0;left:0;z-index:50;background:var(--surface);
+    border-top:1px solid var(--border);padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(6,46,42,.09)}
+  #bottombar button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:13px;font-weight:700;color:var(--muted);padding:7px 2px;border-radius:12px;min-height:56px}
+  #bottombar button.active{color:var(--green-800);background:var(--green-50)}
+  #bottombar button.pay{color:#fff;background:var(--green-800);margin:0 4px}
+  #toasts{bottom:96px}
+}
+@media(max-width:720px){
+  body{font-size:16px}
+  .formgrid{grid-template-columns:1fr}
+  .topbar h1{font-size:23px}
+  .topbar .titles{flex:1}
+  .searchbox{order:3;flex-basis:100%}
+  #quickPayBtn{display:none}
+  .card{padding:16px;border-radius:16px}
+  .big{font-size:24px}
+  .modal{padding:10px 8px 26px;align-items:flex-end}
+  .modal .box{padding:22px 17px;border-radius:20px 20px 16px 16px}
+  .mfoot .btn{min-width:110px}
+  .permgrid{grid-template-columns:1fr}
+  /* الجداول تتحول لبطاقات */
+  .tablewrap{overflow:visible;max-height:none;border:0;background:transparent}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{background:var(--surface);border:1px solid var(--border);border-radius:15px;
+    padding:8px 15px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+  td{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;border-bottom:1px dashed var(--border)}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);color:var(--muted);font-weight:700;font-size:14px;flex:none}
+  td[data-label=""]::before{display:none}
+  td .actions{justify-content:flex-start;width:100%}
+  td .actions .btn{flex:1}
+  .receipt td{display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ================= الطباعة ================= */
+#printArea{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:14.5px}
+  aside,#scrim,.topbar,#bottombar,#toasts,.modal,.noprint,.actions,.toolbar{display:none!important}
+  main{margin:0;padding:0;max-width:none}
+  .card{box-shadow:none;border:1px solid #c9d8d3;break-inside:avoid}
+  .tablewrap{overflow:visible;max-height:none;border:1px solid #c9d8d3}
+  thead th{position:static;background:#eef7f4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table{display:table} thead{display:table-header-group} tbody{display:table-row-group}
+  tr{display:table-row} td,th{display:table-cell}
+  td::before{display:none!important}
+  body.print-mode #app,body.print-mode #login{display:none!important}
+  body.print-mode #printArea{display:block}
+  #printArea .phead{display:flex;justify-content:space-between;align-items:center;
+    border-bottom:3px solid var(--green-800);padding-bottom:12px;margin-bottom:18px}
+  #printArea .phead b{font-size:25px;color:var(--green-950)}
+  #printArea .phead .muted{font-size:13.5px;text-align:left}
+  #printArea .pfoot{margin-top:26px;padding-top:12px;border-top:1px solid #c9d8d3;color:#5f7a73;font-size:13px;text-align:center}
+  .badge{border:1px solid currentColor}
+}
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<section id="login" aria-label="تسجيل الدخول">
+  <div class="card">
+    <div class="logo">
+      <div class="mark" id="loginMark" aria-hidden="true"></div>
+      <b>أملاك</b>
+      <span>إدارة العقارات والإيجارات</span>
+    </div>
+    <form id="loginForm" novalidate style="margin-top:22px">
+      <p id="li-err" role="alert"></p>
+      <div class="field">
+        <label for="li-user">اسم المستخدم</label>
+        <input id="li-user" autocomplete="username" placeholder="admin" dir="ltr" style="text-align:left">
+        <p class="ferr" id="err-li-user"></p>
+      </div>
+      <div class="field">
+        <label for="li-pass">كلمة السر</label>
+        <div class="passwrap">
+          <input id="li-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+          <button type="button" class="eye" id="togglePass" aria-label="إظهار كلمة السر"></button>
+        </div>
+        <p class="ferr" id="err-li-pass"></p>
+      </div>
+      <button class="btn block" id="loginBtn" type="submit" style="margin-top:6px">تسجيل الدخول</button>
+    </form>
+  </div>
+</section>
+
+<!-- التطبيق -->
+<div id="app">
+  <div id="scrim" aria-hidden="true"></div>
+  <aside id="sidebar" aria-label="القائمة الرئيسية">
+    <div class="brand">
+      <div class="mark" id="brandMark" aria-hidden="true"></div>
+      <div><b>أملاك</b><span>إدارة العقارات والإيجارات</span></div>
+    </div>
+    <nav id="nav" aria-label="أقسام البرنامج"></nav>
+    <div class="sidefoot">
+      <div class="usercard">
+        <div class="avatar" id="userAvatar" aria-hidden="true">؟</div>
+        <div><b id="whoami">—</b><span id="whoRole"></span></div>
+      </div>
+      <button class="navbtn" id="changePassBtn" type="button"></button>
+      <button class="navbtn" id="logoutBtn" type="button"></button>
+    </div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <button class="btn light" id="menuBtn" type="button" aria-label="فتح القائمة" aria-controls="sidebar" aria-expanded="false"></button>
+      <div class="titles">
+        <h1 id="pageTitle">الرئيسية</h1>
+        <div class="subtitle" id="pageSubtitle"></div>
+      </div>
+      <div class="searchbox">
+        <div class="searchwrap">
+          <span id="searchIcon" aria-hidden="true"></span>
+          <input id="globalSearch" type="search" autocomplete="off" role="combobox" aria-expanded="false"
+            aria-controls="searchResults" aria-autocomplete="list" aria-label="بحث شامل"
+            placeholder="ابحث بمستأجر أو جوال أو عقد أو صك أو عداد…">
+        </div>
+        <div id="searchResults" role="listbox" aria-label="نتائج البحث"></div>
+      </div>
+      <button class="btn gold" id="quickPayBtn" type="button"></button>
+    </div>
+    <div id="content"></div>
+  </main>
+  <nav id="bottombar" aria-label="إجراءات سريعة"></nav>
+</div>
+
+<!-- نافذة منبثقة -->
+<div class="modal" id="modal">
+  <div class="box" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button id="modalClose" type="button" aria-label="إغلاق النافذة"></button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+'use strict';
+/* ================= أدوات أساسية ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => Number(n || 0);
+const money = n => num(n).toLocaleString('en-US', {maximumFractionDigits:2}) + ' ر.س';
+const dstr = d => d ? String(d).slice(0,10) : '—';
+const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+function daysUntil(dateStr){
+  if (!dateStr) return null;
+  const [y,m,d] = String(dateStr).slice(0,10).split('-').map(Number);
+  const t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((new Date(y, m-1, d) - t) / 86400000);
+}
+function relDays(dateStr, pastWord, futureWord){
+  const n = daysUntil(dateStr); if (n === null) return '';
+  if (n === 0) return 'اليوم';
+  if (n === 1) return 'غدًا'; if (n === -1) return 'أمس';
+  return n > 0 ? (futureWord || 'بعد') + ' ' + n + ' يوم' : (pastWord || 'منذ') + ' ' + (-n) + ' يوم';
+}
+const initials = name => String(name || '؟').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('');
+
+/* ================= أيقونات SVG موحدة ================= */
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  building:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10.5 21v-3h3v3"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 15.4c1.6.7 2.7 2.2 3.1 4.6"/>',
+  land:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.8" cy="15" r="1.3" fill="currentColor" stroke="none"/>',
+  wrench:'<path d="M14.5 6.5a4.2 4.2 0 0 1 5.6-4L17.6 5l1.4 2.4 2.9.3a4.2 4.2 0 0 1-5.5 4L7 21a2.1 2.1 0 0 1-3-3l9.3-9.4a4.2 4.2 0 0 1 1.2-2.1Z"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" transform="translate(-1 0)"/>',
+  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M16.8 4.2a2.3 2.3 0 0 1 3.2 3.2L8.5 19l-4.2 1.1L5.4 16 16.8 4.2Z"/>',
+  trash:'<path d="M4 7h16M9.5 7V4h5v3M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/>',
+  archive:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"/><path d="M10 13.5h4"/>',
+  restore:'<path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 4v6h6"/>',
+  clip:'<path d="m20 12.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-8.3 8.3a1.8 1.8 0 0 1-2.6-2.6l7.4-7.4"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  check:'<path d="m4.5 12.5 5 5 10-11"/>',
+  checkCircle:'<circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.7 2.7 5-5.6"/>',
+  alert:'<path d="M12 3.5 22 20H2L12 3.5Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  door:'<path d="M5 21V4a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 4v17"/><path d="M3 21h18"/><circle cx="15.5" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+  file:'<path d="M6 2.5h8L19 7.5v14H6v-19Z"/><path d="M13.5 2.5v5.5H19"/><path d="M9 13h6M9 17h6"/>',
+  download:'<path d="M12 4v11M7 10.5 12 15.5l5-5"/><path d="M4 20h16"/>',
+  upload:'<path d="M12 15V4M7 8.5 12 3.5l5 5"/><path d="M4 20h16"/>',
+  printer:'<path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><path d="M7 13.5h10V21H7v-7.5Z"/>',
+  logout:'<path d="M14 4h-8a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h8"/><path d="M10 12h10.5M17 8l4 4-4 4"/>',
+  key:'<circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.2 2.2"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  chev:'<path d="m6 9.5 6 6 6-6"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/>',
+  eyeOff:'<path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3.3 3.7M6 8A16.9 16.9 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/>',
+  money:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/>',
+  trend:'<path d="m3.5 17 5.5-5.5 3.5 3.5L20 7.5"/><path d="M14.5 7.5H20V13"/>',
+  receipt:'<path d="M6 2.5h12V21l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21V2.5Z"/><path d="M9 8h6M9 12h6"/>',
+  shield:'<path d="M12 3 5 5.8v5.4c0 4.6 3 7.9 7 9.8 4-1.9 7-5.2 7-9.8V5.8L12 3Z"/><path d="m9 11.8 2.2 2.2 4-4.4"/>',
+  save:'<path d="M5 3.5h11L20.5 8v12.5h-15.5v-17Z"/><path d="M8 3.5v5h8v-5M8 20.5v-6.5h8v6.5"/>',
+  filter:'<path d="M4 5h16l-6.2 7.2V19l-3.6-2v-4.8L4 5Z"/>',
+  task:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+  database:'<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
+};
+const icon = (name, cls) => `<svg class="ic ${cls || ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.file}</svg>`;
+
+/* ================= الحالة ================= */
+let ME = null, cache = {}, currentSection = 'dashboard';
+const ROWS = {};        // entity -> {id: row} لتجنب حقن JSON داخل onclick
+const INST = {};        // id -> قسط (للسداد حتى لو لم يكن مستحقًا بعد)
+const filters = {};     // key -> {q, status}
+const archivedView = {}; // section -> bool
+let viewData = {};
+let pendingHighlight = null;
+const SECTIONS = [
+  ['dashboard','الرئيسية','home','نظرة اليوم وأولوياته'],
+  ['properties','العقارات والوحدات','building','العمارات والوحدات وحالة الإشغال'],
+  ['tenants','المستأجرون والعقود','users','بيانات المستأجرين وعقودهم'],
+  ['lands','الأراضي','land','الأراضي والصكوك'],
+  ['finance','المالية','wallet','الأقساط والتحصيلات والمصاريف'],
+  ['maintenance','الصيانة والمهام','wrench','أعمال الصيانة والمتابعات'],
+  ['reports','التقارير','chart','تقارير وتصدير للفترة'],
+  ['settings','الإعدادات','settings','المستخدمون والبيانات والنسخ الاحتياطي'],
+];
+const ENTITY_LABEL = {properties:'عقار',units:'وحدة',lands:'أرض',tenants:'مستأجر',contracts:'عقد',
+  expenses:'مصروف',maintenance:'طلب صيانة',tasks:'مهمة',users:'مستخدم',payments:'سداد'};
+function can(section){ return !!ME && (ME.role === 'admin' || !!(ME.permissions || {})[section]); }
+function registerRows(entity, rows){ ROWS[entity] = ROWS[entity] || {}; (rows || []).forEach(r => ROWS[entity][r.id] = r); }
+function registerInst(rows){ (rows || []).forEach(i => INST[i.id] = i); }
+
+/* ================= الاتصال بالخادم ================= */
+async function api(path, opts = {}){
+  let r;
+  try {
+    r = await fetch(path, { headers:{'Content-Type':'application/json'}, method: opts.method || 'GET',
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined });
+  } catch { const e = new Error('تعذر الاتصال بالخادم. تأكد من الشبكة وحاول مجددًا.'); e.network = true; throw e; }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok){
+    const e = new Error(data.error || 'حدث خطأ غير متوقع، حاول مجددًا');
+    e.field = data.field || null; e.status = r.status;
+    if (r.status === 401 && ME) sessionExpired();
+    throw e;
+  }
+  return data;
+}
+function sessionExpired(){
+  ME = null;
+  $('#app').style.display = 'none'; $('#login').style.display = 'flex'; closeModal();
+  const err = $('#li-err'); err.innerHTML = icon('alert','sm') + 'انتهت جلستك، سجّل الدخول مجددًا'; err.classList.add('on');
+}
+/* عرض خطأ الخادم بجانب الحقل إن وُجد field */
+const FIELD_ID_MAP = { installment_id:'pay-inst', amount:'pay-amount', method:'pay-method',
+  username:'li-user', password:'li-pass', current:'cp-cur', next:'cp-new' };
+function applyServerError(e, fallbackToast = true){
+  if (e && e.field){
+    const candidates = ['f-' + e.field, FIELD_ID_MAP[e.field], e.field, 'u-' + e.field, 'qt-' + e.field].filter(Boolean);
+    for (const id of candidates){
+      if (document.getElementById(id)){ setFieldError(id, e.message); document.getElementById(id).focus(); return true; }
+    }
+  }
+  if (fallbackToast) toast(e.message, 'error');
+  return false;
+}
+function setFieldError(id, msg){
+  const el = document.getElementById(id); if (!el) return;
+  el.classList.add('invalid'); el.setAttribute('aria-invalid','true');
+  let err = document.getElementById('err-' + id);
+  if (!err){
+    err = document.createElement('p'); err.className = 'ferr'; err.id = 'err-' + id;
+    (el.closest('.field') || el.parentElement).appendChild(err);
+  }
+  err.innerHTML = icon('alert','sm') + esc(msg); err.classList.add('on');
+  el.setAttribute('aria-describedby', err.id);
+}
+function clearFieldError(id){
+  const el = document.getElementById(id); if (!el) return;
+  el.classList.remove('invalid'); el.removeAttribute('aria-invalid');
+  const err = document.getElementById('err-' + id);
+  if (err){ err.classList.remove('on'); err.textContent = ''; }
+}
+document.addEventListener('input', e => { if (e.target.id) clearFieldError(e.target.id); });
+document.addEventListener('change', e => { if (e.target.id) clearFieldError(e.target.id); });
+
+/* ================= التنبيهات ================= */
+function toast(msg, type = 'success'){
+  const box = $('#toasts');
+  const t = document.createElement('div');
+  t.className = 'toast' + (type !== 'success' ? ' ' + type : '');
+  t.setAttribute('role', type === 'error' ? 'alert' : 'status');
+  t.innerHTML = icon(type === 'error' ? 'alert' : type === 'info' ? 'info' : 'checkCircle') +
+    '<span style="flex:1">' + esc(msg) + '</span>' +
+    '<button type="button" aria-label="إغلاق التنبيه">' + icon('x','sm') + '</button>';
+  t.querySelector('button').onclick = () => t.remove();
+  box.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 320); },
+    type === 'error' ? 6500 : 4200);
+}
+
+/* ================= زر مشغول (منع الإرسال المكرر) ================= */
+function busy(btn, on, label){
+  if (!btn) return;
+  if (on){
+    if (btn.disabled) return;
+    btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.setAttribute('aria-busy','true');
+    btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>' + esc(label || 'جارٍ الحفظ…');
+  } else {
+    btn.disabled = false; btn.removeAttribute('aria-busy');
+    if (btn.dataset.html) btn.innerHTML = btn.dataset.html;
+  }
+}
+
+/* ================= النوافذ المنبثقة ================= */
+let modalReturnFocus = null, confirmResolve = null;
+function openModal(html, opts = {}){
+  modalReturnFocus = document.activeElement;
+  $('#modalBox').className = 'box' + (opts.wide ? ' wide' : '');
+  $('#modalContent').innerHTML = html;
+  $('#modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const first = $('#modalContent').querySelector('[data-autofocus]') ||
+    $('#modalContent').querySelector('input:not([type=hidden]):not([disabled]),select,textarea') ||
+    $('#modalContent').querySelector('button:not([disabled])') || $('#modalClose');
+  setTimeout(() => first && first.focus(), 40);
+}
+function closeModal(){
+  if (confirmResolve){ const r = confirmResolve; confirmResolve = null; r(false); }
+  $('#modal').classList.remove('open');
+  document.body.style.overflow = '';
+  if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
+}
+const mhead = (ic, title, sub, danger) => `<div class="mhead">
+  <div class="icobox ${danger ? 'danger' : ''}">${icon(ic,'lg')}</div>
+  <div><h2 id="modalTitle">${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ''}</div></div>`;
+$('#modalClose').innerHTML = icon('x');
+$('#modalClose').onclick = closeModal;
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if ($('#modal').classList.contains('open')) closeModal();
+    else if ($('#searchResults').style.display === 'block') closeSearch();
+    else closeSidebar();
+  }
+  if (e.key === 'Tab' && $('#modal').classList.contains('open')){
+    const els = $$('#modalBox button:not([disabled]),#modalBox input:not([disabled]),#modalBox select:not([disabled]),#modalBox textarea:not([disabled]),#modalBox a[href],#modalBox summary')
+      .filter(el => el.offsetParent !== null);
+    if (!els.length) return;
+    const first = els[0], last = els[els.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+/* نافذة تأكيد مصممة بدل confirm/prompt — ترجع Promise<boolean> */
+function confirmDialog({title, body, confirmLabel = 'تأكيد', danger = false, icon: ic = 'alert', reasonLabel = null, reasonPlaceholder = ''}){
+  return new Promise(resolve => {
+    confirmResolve = resolve;
+    openModal(mhead(ic, title, null, danger) +
+      `<p style="margin:0 0 6px">${body}</p>` +
+      (reasonLabel ? `<div class="field" style="margin-top:14px"><label for="cf-reason">${esc(reasonLabel)}</label>
+        <input id="cf-reason" placeholder="${esc(reasonPlaceholder)}" data-autofocus></div>` : '') +
+      `<div class="mfoot">
+        <button class="btn ${danger ? 'danger-solid' : ''}" id="cf-yes" type="button" ${reasonLabel ? '' : 'data-autofocus'}>${icon(danger ? 'trash' : 'check')}${esc(confirmLabel)}</button>
+        <button class="btn light" id="cf-no" type="button">إلغاء</button>
+      </div>`);
+    const done = val => { const r = confirmResolve; confirmResolve = null;
+      $('#modal').classList.remove('open'); document.body.style.overflow = '';
+      if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
+      r(val); };
+    $('#cf-yes').onclick = () => done(reasonLabel ? ($('#cf-reason').value.trim() || true) : true);
+    $('#cf-no').onclick = () => done(false);
+    if (reasonLabel) $('#cf-reason').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('#cf-yes').click(); } });
+  });
+}
+
+/* ================= عناصر واجهة مشتركة ================= */
+function statusBadge(s){
+  if (!s) return '<span class="badge gray">—</span>';
+  const map = {'مؤجرة':'','ساري':'','مسدد':'','منتهي':'gray','متاحة':'gold','مفتوحة':'blue','جديد':'blue',
+    'محجوزة':'amber','حجز':'amber','مسدد جزئيًا':'amber','قيد التنفيذ':'amber','مستحق':'amber',
+    'إخلاء':'red','متأخر':'red','صيانة':'purple','مباعة':'gray','مؤجرة (أرض)':''};
+  return `<span class="badge ${map[s] ?? 'gray'}">${esc(s)}</span>`;
+}
+function emptyState(ic, title, desc, actionHtml = ''){
+  return `<div class="empty"><div class="icobox">${icon(ic)}</div><b>${esc(title)}</b>
+    ${desc ? `<p>${esc(desc)}</p>` : ''}${actionHtml}</div>`;
+}
+function statCard(ic, label, value, sub = '', tone = ''){
+  return `<div class="card stat ${tone}"><div class="top"><div class="icobox">${icon(ic,'lg')}</div>
+    <div class="lbl">${esc(label)}</div></div><div class="big">${value}</div>
+    ${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+}
+/* جدول: rows = مصفوفة صفوف، كل صف مصفوفة خلايا HTML — data-label تلقائي لعرض البطاقات على الجوال */
+function tbl(headers, rows, emptyHtml){
+  if (!rows.length) return emptyHtml || emptyState('file','لا توجد بيانات','');
+  return `<div class="tablewrap"><table><thead><tr>${headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(cells => `<tr>${cells.map((c,i) =>
+      `<td data-label="${esc(headers[i] || '')}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function skeletonView(){
+  return `<div class="grid">${[1,2,3,4].map(() => `<div class="card">
+    <div class="skel skel-line" style="width:55%"></div><div class="skel" style="height:34px;width:75%"></div></div>`).join('')}</div>
+    <div class="card">${[92,78,85,64].map(w => `<div class="skel skel-line" style="width:${w}%"></div>`).join('')}</div>`;
+}
+function rowActions(entity, row){
+  const name = esc(row.name || row.title || row.contract_number || ('#' + row.id));
+  if (row.archived) return `<div class="actions">
+    <button class="btn small light" onclick="restoreRow('${entity}',${row.id})" aria-label="استعادة ${name}">${icon('restore','sm')}استعادة</button>
+    <button class="btn small" onclick="attachUI('${entity}',${row.id})" aria-label="مرفقات ${name}">${icon('clip','sm')}مرفقات</button>
+    <button class="btn small danger" onclick="deleteRow('${entity}',${row.id})" aria-label="حذف ${name}">${icon('trash','sm')}حذف</button></div>`;
+  return `<div class="actions">
+    <button class="btn small light" onclick="openForm('${entity}',${row.id})" aria-label="تعديل ${name}">${icon('edit','sm')}تعديل</button>
+    <button class="btn small light" onclick="attachUI('${entity}',${row.id})" aria-label="مرفقات ${name}">${icon('clip','sm')}مرفقات</button>
+    <button class="btn small light" onclick="archiveRow('${entity}',${row.id})" aria-label="أرشفة ${name}">${icon('archive','sm')}أرشفة</button>
+    <button class="btn small danger" onclick="deleteRow('${entity}',${row.id})" aria-label="حذف ${name}">${icon('trash','sm')}حذف</button></div>`;
+}
+async function archiveRow(entity, id){
+  const row = (ROWS[entity] || {})[id] || {};
+  const ok = await confirmDialog({icon:'archive', title:'أرشفة ' + (ENTITY_LABEL[entity] || 'السجل'),
+    body:`سيختفي <b>${esc(row.name || row.title || '#' + id)}</b> من القوائم، وتقدر تسترجعه أي وقت من خيار «المؤرشف».`,
+    confirmLabel:'نعم، أرشف'});
+  if (!ok) return;
+  try { await api(`/api/${entity}/${id}/archive`, {method:'POST', body:{}});
+    cache = {}; toast('تمت الأرشفة'); refresh();
+  } catch(e){ toast(e.message,'error'); }
+}
+async function restoreRow(entity, id){
+  try { await api(`/api/${entity}/${id}/restore`, {method:'POST', body:{}});
+    cache = {}; toast('تمت الاستعادة بنجاح'); refresh();
+  } catch(e){ toast(e.message,'error'); }
+}
+async function deleteRow(entity, id){
+  const row = (ROWS[entity] || {})[id] || {};
+  const reason = await confirmDialog({danger:true, icon:'trash', title:'حذف نهائي؟',
+    body:`سيُحذف <b>${esc(row.name || row.title || '#' + id)}</b> نهائيًا ولا يمكن التراجع. إن كان له سجلات مرتبطة فلن يسمح الخادم بالحذف — استخدم الأرشفة بدلًا من ذلك.`,
+    confirmLabel:'حذف نهائي', reasonLabel:'سبب الحذف (يُسجَّل في سجل التدقيق)',
+    reasonPlaceholder:'مثال: إدخال مكرر بالخطأ'});
+  if (!reason) return;
+  try { await api(`/api/${entity}/${id}`, {method:'DELETE', body:{reason: reason === true ? '' : reason}});
+    cache = {}; toast('تم الحذف'); refresh();
+  } catch(e){ toast(e.message,'error'); }
+}
+/* شريط فلاتر قائمة: بحث نصي + حالة */
+function filterBar(key, placeholder, statuses, renderFn){
+  const f = filters[key] = filters[key] || {q:'', status:''};
+  return `<div class="toolbar" role="search">
+    <div class="searchwrap grow">${icon('search')}<input type="search" value="${esc(f.q)}"
+      placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}"
+      oninput="setFilter('${key}','q',this.value,'${renderFn}')"></div>
+    ${statuses ? `<label class="sr-only" for="flt-${key}">تصفية بالحالة</label>
+      <select id="flt-${key}" onchange="setFilter('${key}','status',this.value,'${renderFn}')">
+      <option value="">كل الحالات</option>
+      ${statuses.map(s => `<option ${f.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>` : ''}
+  </div>`;
+}
+function setFilter(key, field, value, renderFn){
+  (filters[key] = filters[key] || {q:'', status:''})[field] = value;
+  if (window[renderFn]) window[renderFn]();
+}
+const matchQ = (q, ...fields) => !q || fields.some(f => String(f ?? '').toLowerCase().includes(q.trim().toLowerCase()));
+function archivedToggle(section){
+  return `<label class="chk"><input type="checkbox" ${archivedView[section] ? 'checked' : ''}
+    onchange="archivedView['${section}']=this.checked;refresh()">عرض المؤرشف</label>`;
+}
+const archQ = section => archivedView[section] ? '?archived=1' : '';
+
+/* ================= الطباعة ================= */
+function printHtml(title, subtitle, inner){
+  $('#printArea').innerHTML = `<div class="phead"><div><b>أملاك</b>
+    <div class="muted">إدارة العقارات والإيجارات</div></div>
+    <div class="muted"><b style="font-size:17px;color:#16302c">${esc(title)}</b><br>${esc(subtitle || '')}<br>
+    تاريخ الطباعة: <span class="ltr">${todayStr()}</span></div></div>
+    ${inner}<div class="pfoot">أملاك — إدارة العقارات والإيجارات</div>`;
+  document.body.classList.add('print-mode');
+  setTimeout(() => window.print(), 60);
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('print-mode'));
+
+/* ================= المصادقة ================= */
+$('#loginMark').innerHTML = icon('building');
+$('#brandMark').innerHTML = icon('building','lg');
+$('#searchIcon').innerHTML = icon('search');
+$('#menuBtn').innerHTML = icon('menu') + 'القائمة';
+$('#quickPayBtn').innerHTML = icon('money') + 'تسجيل سداد';
+$('#changePassBtn').innerHTML = icon('key') + 'تغيير كلمة السر';
+$('#logoutBtn').innerHTML = icon('logout') + 'تسجيل الخروج';
+$('#togglePass').innerHTML = icon('eye');
+$('#togglePass').onclick = () => {
+  const inp = $('#li-pass'), show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  $('#togglePass').innerHTML = icon(show ? 'eyeOff' : 'eye');
+  $('#togglePass').setAttribute('aria-label', show ? 'إخفاء كلمة السر' : 'إظهار كلمة السر');
+  inp.focus();
+};
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const user = $('#li-user').value.trim(), pass = $('#li-pass').value;
+  $('#li-err').classList.remove('on');
+  if (!user){ setFieldError('li-user','أدخل اسم المستخدم'); $('#li-user').focus(); return; }
+  if (!pass){ setFieldError('li-pass','أدخل كلمة السر'); $('#li-pass').focus(); return; }
+  const btn = $('#loginBtn'); if (btn.disabled) return;
+  busy(btn, true, 'جارٍ تسجيل الدخول…');
+  try {
+    const { user: u } = await api('/api/login', {method:'POST', body:{username:user, password:pass}});
+    ME = u; enterApp();
+  } catch(err){
+    if (!applyServerError(err, false)){
+      const box = $('#li-err');
+      box.innerHTML = icon('alert','sm') + esc(err.message); box.classList.add('on');
+    }
+  } finally { busy(btn, false); }
+});
+$('#logoutBtn').onclick = async () => {
+  try { await api('/api/logout', {method:'POST', body:{}}); } catch {}
+  location.hash = ''; location.reload();
+};
+$('#changePassBtn').onclick = () => {
+  closeSidebar();
+  openModal(mhead('key','تغيير كلمة السر','اختر كلمة سر قوية من 8 أحرف على الأقل') + `
+    <form id="cpForm" novalidate>
+      <div class="field"><label for="cp-cur">كلمة السر الحالية <span class="req">*</span></label>
+        <input id="cp-cur" type="password" autocomplete="current-password"><p class="ferr" id="err-cp-cur"></p></div>
+      <div class="field"><label for="cp-new">كلمة السر الجديدة <span class="req">*</span></label>
+        <input id="cp-new" type="password" autocomplete="new-password"><p class="ferr" id="err-cp-new"></p></div>
+      <div class="field"><label for="cp-new2">تأكيد كلمة السر الجديدة <span class="req">*</span></label>
+        <input id="cp-new2" type="password" autocomplete="new-password"><p class="ferr" id="err-cp-new2"></p></div>
+      <div class="mfoot"><button class="btn" type="submit" id="cpSave">${icon('check')}حفظ كلمة السر</button>
+      <button class="btn light" type="button" onclick="closeModal()">إلغاء</button></div>
+    </form>`);
+  $('#cpForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const cur = $('#cp-cur').value, nw = $('#cp-new').value, nw2 = $('#cp-new2').value;
+    if (!cur){ setFieldError('cp-cur','أدخل كلمة السر الحالية'); return; }
+    if (nw.length < 8){ setFieldError('cp-new','كلمة السر الجديدة 8 أحرف على الأقل'); return; }
+    if (nw !== nw2){ setFieldError('cp-new2','كلمتا السر غير متطابقتين'); return; }
+    const btn = $('#cpSave'); if (btn.disabled) return;
+    busy(btn, true);
+    try { await api('/api/change-password', {method:'POST', body:{current:cur, next:nw}});
+      closeModal(); toast('تم تغيير كلمة السر بنجاح');
+    } catch(err){ applyServerError(err); } finally { busy(btn, false); }
+  });
+};
+async function boot(){
+  try { const { user } = await api('/api/me'); ME = user; enterApp(); }
+  catch { $('#li-user').focus(); }
+}
+function enterApp(){
+  $('#login').style.display = 'none'; $('#app').style.display = 'block';
+  $('#whoami').textContent = ME.name || ME.username;
+  $('#whoRole').textContent = (ME.role === 'admin' ? 'مدير النظام' : 'مستخدم') + ' · ' + ME.username;
+  $('#userAvatar').textContent = initials(ME.name || ME.username);
+  $('#nav').innerHTML = SECTIONS.filter(([s]) => can(s))
+    .map(([s,label,ic]) => `<button class="navbtn" type="button" data-sec="${s}" onclick="show('${s}')">${icon(ic)}${label}</button>`).join('');
+  $('#quickPayBtn').style.display = can('finance') ? '' : 'none';
+  renderBottombar();
+  const fromHash = location.hash.replace('#','');
+  const first = SECTIONS.find(([s]) => can(s));
+  show(can(fromHash) ? fromHash : (first ? first[0] : 'dashboard'));
+}
+function renderBottombar(){
+  const first = SECTIONS.find(([s]) => can(s));
+  $('#bottombar').innerHTML =
+    (first ? `<button type="button" data-sec="${first[0]}" onclick="show('${first[0]}')">${icon(first[2])}${first[1].split(' ')[0]}</button>` : '') +
+    (can('finance') ? `<button type="button" class="pay" onclick="quickPay()">${icon('money')}سداد</button>` : '') +
+    (can('tenants') ? `<button type="button" data-sec="tenants" onclick="show('tenants')">${icon('users')}المستأجرون</button>` : '') +
+    `<button type="button" onclick="focusSearch()">${icon('search')}بحث</button>
+     <button type="button" onclick="openSidebar()">${icon('menu')}القائمة</button>`;
+}
+function focusSearch(){ window.scrollTo({top:0, behavior:'smooth'}); setTimeout(() => $('#globalSearch').focus(), 250); }
+function openSidebar(){ $('#sidebar').classList.add('open'); $('#scrim').style.display = 'block';
+  $('#menuBtn').setAttribute('aria-expanded','true'); }
+function closeSidebar(){ $('#sidebar').classList.remove('open'); $('#scrim').style.display = 'none';
+  $('#menuBtn').setAttribute('aria-expanded','false'); }
+$('#menuBtn').onclick = openSidebar;
+$('#scrim').onclick = closeSidebar;
+$('#quickPayBtn').onclick = () => quickPay();
+
+/* ================= التنقل بين الأقسام ================= */
+async function show(section, opts = {}){
+  if (!VIEWS[section]) section = 'dashboard';
+  currentSection = section;
+  const meta = SECTIONS.find(([s]) => s === section) || [];
+  $$('#nav .navbtn').forEach(b => {
+    const on = b.dataset.sec === section;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  $$('#bottombar button[data-sec]').forEach(b => b.classList.toggle('active', b.dataset.sec === section));
+  $('#pageTitle').textContent = meta[1] || '';
+  $('#pageSubtitle').textContent = meta[3] || '';
+  document.title = 'أملاك | ' + (meta[1] || 'إدارة العقارات');
+  closeSidebar(); closeSearch();
+  try { if (location.hash !== '#' + section) history.replaceState(null, '', '#' + section); } catch {}
+  const y = window.scrollY;
+  $('#content').innerHTML = skeletonView();
+  try {
+    await VIEWS[section]();
+    if (opts.preserveScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+    applyHighlight();
+  } catch(e){
+    $('#content').innerHTML = `<div class="errbox">${icon('alert','lg')}<div style="flex:1">
+      <b>تعذر تحميل هذا القسم</b><div>${esc(e.message)}</div></div>
+      <button class="btn light small" onclick="refresh()">${icon('restore','sm')}إعادة المحاولة</button></div>`;
+  }
+}
+function refresh(){ show(currentSection, {preserveScroll:true}); }
+window.addEventListener('hashchange', () => {
+  const s = location.hash.replace('#','');
+  if (ME && s && s !== currentSection && can(s)) show(s);
+});
+function applyHighlight(){
+  if (!pendingHighlight) return;
+  const el = document.querySelector(`[data-record="${pendingHighlight}"]`);
+  pendingHighlight = null;
+  if (el){ el.scrollIntoView({behavior:'smooth', block:'center'});
+    (el.closest('tr') || el).classList.add('flash'); }
+}
+
+/* ================= البحث الشامل ================= */
+let searchTimer = null, searchItems = [], searchSel = -1;
+const SEARCH_TYPE = {tenants:['مستأجر','users'], contracts:['عقد','file'], units:['وحدة','door'],
+  properties:['عقار','building'], lands:['أرض','land']};
+function closeSearch(){
+  $('#searchResults').style.display = 'none';
+  $('#globalSearch').setAttribute('aria-expanded','false');
+  $('#globalSearch').removeAttribute('aria-activedescendant');
+  searchSel = -1;
+}
+$('#globalSearch').addEventListener('input', e => {
+  const qv = e.target.value;
+  clearTimeout(searchTimer);
+  const box = $('#searchResults');
+  if (!qv.trim()){ closeSearch(); return; }
+  box.innerHTML = '<div class="sr-note">جارٍ البحث…</div>';
+  box.style.display = 'block'; e.target.setAttribute('aria-expanded','true');
+  searchTimer = setTimeout(async () => {
+    try {
+      const r = await api('/api/search?q=' + encodeURIComponent(qv.trim()));
+      searchItems = [
+        ...(r.tenants || []).map(t => ({type:'tenants', id:t.id, title:t.name,
+          sub:[t.phone, t.national_id && ('هوية ' + t.national_id)].filter(Boolean).join(' · ')})),
+        ...(r.contracts || []).map(c => ({type:'contracts', id:c.id,
+          title:'عقد ' + (c.contract_number || ('#' + c.id)), sub:c.tenant_name || ''})),
+        ...(r.units || []).map(u => ({type:'units', id:u.id, title:'وحدة ' + u.name,
+          sub:[u.property_name, u.elec_meter && ('عداد كهرباء ' + u.elec_meter),
+               u.water_meter && ('عداد مياه ' + u.water_meter)].filter(Boolean).join(' · ')})),
+        ...(r.properties || []).map(p => ({type:'properties', id:p.id, title:p.name,
+          sub:p.deed_number ? 'صك ' + p.deed_number : ''})),
+        ...(r.lands || []).map(l => ({type:'lands', id:l.id, title:l.name,
+          sub:l.deed_number ? 'صك ' + l.deed_number : ''})),
+      ];
+      searchSel = searchItems.length ? 0 : -1;
+      renderSearch();
+    } catch(err){
+      box.innerHTML = `<div class="sr-note red">${esc(err.message)}</div>`;
+    }
+  }, 260);
+});
+function renderSearch(){
+  const box = $('#searchResults');
+  if (!searchItems.length){
+    box.innerHTML = '<div class="sr-note">لا توجد نتائج مطابقة — جرّب اسمًا أو رقمًا آخر</div>';
+  } else {
+    box.innerHTML = searchItems.map((it,i) => {
+      const [label, ic] = SEARCH_TYPE[it.type];
+      return `<div class="sr-item ${i === searchSel ? 'sel' : ''}" role="option" id="sr-${i}"
+        aria-selected="${i === searchSel}" onclick="openSearchItem(${i})" onmouseenter="highlightSearch(${i})">
+        <div class="icobox">${icon(ic)}</div>
+        <div style="flex:1;min-width:0"><b>${esc(it.title)}</b>${it.sub ? `<span>${esc(it.sub)}</span>` : ''}</div>
+        <span class="badge gray plain">${label}</span></div>`;
+    }).join('');
+  }
+  box.style.display = 'block';
+  const inp = $('#globalSearch');
+  inp.setAttribute('aria-expanded','true');
+  if (searchSel >= 0) inp.setAttribute('aria-activedescendant','sr-' + searchSel);
+  const sel = document.getElementById('sr-' + searchSel);
+  if (sel) sel.scrollIntoView({block:'nearest'});
+}
+function highlightSearch(i){
+  searchSel = i;
+  $$('#searchResults .sr-item').forEach((el,j) => {
+    el.classList.toggle('sel', j === i);
+    el.setAttribute('aria-selected', j === i);
+  });
+  $('#globalSearch').setAttribute('aria-activedescendant','sr-' + i);
+}
+$('#globalSearch').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault();
+    if (!searchItems.length) return;
+    searchSel = (searchSel + (e.key === 'ArrowDown' ? 1 : -1) + searchItems.length) % searchItems.length;
+    renderSearch();
+  } else if (e.key === 'Enter'){
+    e.preventDefault();
+    if (searchSel >= 0) openSearchItem(searchSel);
+  } else if (e.key === 'Escape'){ closeSearch(); }
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.searchbox')) closeSearch();
+});
+async function openSearchItem(i){
+  const it = searchItems[i]; if (!it) return;
+  closeSearch(); $('#globalSearch').blur();
+  const need = {tenants:'tenants', contracts:'tenants', units:'properties', properties:'properties', lands:'lands'}[it.type];
+  if (!can(need)){ toast('ليس لديك صلاحية لفتح هذا السجل','info'); return; }
+  /* تصفير فلاتر القائمة حتى يظهر السجل المطلوب */
+  Object.keys(filters).forEach(k => filters[k] = {q:'', status:''});
+  archivedView[need] = false;
+  if (it.type === 'tenants'){
+    pendingHighlight = 'tenants-' + it.id;
+    await show('tenants'); statement(it.id);
+  } else if (it.type === 'contracts'){
+    pendingHighlight = 'contracts-' + it.id;
+    await show('tenants');
+    if (can('finance')) contractInstallments(it.id);
+  } else if (it.type === 'units' || it.type === 'properties'){
+    pendingHighlight = it.type + '-' + it.id;
+    await show('properties');
+  } else {
+    pendingHighlight = 'lands-' + it.id;
+    await show('lands');
+  }
+}
+
+/* ================= النماذج ================= */
+/* field: [key, label, type, options, required, hint] */
+const FORMS = {
+  properties:{title:'عقار', icon:'building',
+    main:[['name','اسم العقار','text',null,1],['type','النوع','select',['سكني','تجاري','مختلط']]],
+    extra:[['city','المدينة'],['district','الحي'],['deed_number','رقم الصك'],['notes','ملاحظات','textarea']]},
+  units:{title:'وحدة', icon:'door',
+    main:[['property_id','العقار','ref:properties',null,1],['name','اسم / رقم الوحدة','text',null,1,'مثال: شقة 3 أو محل 1'],
+      ['type','النوع','select',['شقة','غرفة حارس','مكتب','محل تجاري','فيلا','أخرى']],
+      ['rent','الإيجار الشهري (ر.س)','number',null,0,'يُستخدم لتعبئة إيجار العقد تلقائيًا']],
+    extra:[['floor','الدور'],['rooms','عدد الغرف','number'],['elec_meter','رقم عداد الكهرباء'],
+      ['water_meter','رقم عداد المياه'],['status','الحالة','select',['متاحة','مؤجرة','محجوزة','صيانة']],
+      ['notes','ملاحظات','textarea']]},
+  tenants:{title:'مستأجر', icon:'users',
+    main:[['name','اسم المستأجر','text',null,1],['phone','رقم الجوال','tel',null,0,'مثال: 05xxxxxxxx']],
+    extra:[['national_id','رقم الهوية'],['email','البريد الإلكتروني','email'],['notes','ملاحظات','textarea']]},
+  contracts:{title:'عقد', icon:'file',
+    main:[['tenant_id','المستأجر','ref:tenants',null,1],['unit_id','الوحدة','ref:units',null,1],
+      ['start_date','تاريخ البداية','date',null,1],['end_date','تاريخ النهاية','date',null,1,'يُعبَّأ تلقائيًا بعد سنة من البداية'],
+      ['rent_amount','الإيجار السنوي (ر.س)','number',null,1],['payment_cycle','دورة السداد','select',['شهري','ربع سنوي','نصف سنوي','سنوي']]],
+    extra:[['contract_number','رقم العقد'],['status','الحالة','select',['ساري','حجز','منتهي','إخلاء']],
+      ['deposit','التأمين (ر.س)','number'],['notes','ملاحظات','textarea']]},
+  lands:{title:'أرض', icon:'land',
+    main:[['name','اسم الأرض','text',null,1],['deed_number','رقم الصك'],['area','المساحة (م²)','number']],
+    extra:[['city','المدينة'],['district','الحي'],['price','السعر (ر.س)','number'],
+      ['status','الحالة','select',['متاحة','مباعة','مؤجرة']],['notes','ملاحظات','textarea']]},
+  expenses:{title:'مصروف', icon:'receipt',
+    main:[['title','البيان','text',null,1],['amount','المبلغ (ر.س)','number',null,1],
+      ['expense_date','التاريخ','date'],['property_id','العقار (اختياري)','ref:properties']],
+    extra:[['category','التصنيف','select',['صيانة','كهرباء ومياه','نظافة','إداري','أخرى']],['notes','ملاحظات','textarea']]},
+  maintenance:{title:'طلب صيانة', icon:'wrench',
+    main:[['title','وصف العمل','text',null,1],['property_id','العقار','ref:properties'],
+      ['status','الحالة','select',['جديد','قيد التنفيذ','منتهي']]],
+    extra:[['unit_id','الوحدة','ref:units'],['team','فريق العمل'],['warehouse','المستودع'],
+      ['cost','التكلفة (ر.س)','number'],['notes','ملاحظات','textarea']]},
+  tasks:{title:'مهمة', icon:'task',
+    main:[['title','المهمة','text',null,1],['due_date','تاريخ الاستحقاق','date']],
+    extra:[['status','الحالة','select',['مفتوحة','منتهية']],['notes','ملاحظات','textarea']]},
+};
+const POSITIVE_FIELDS = ['rent','rent_amount','amount','price','area'];
+const NONNEG_FIELDS = ['deposit','cost','rooms'];
+async function refOptions(entity){
+  if (!cache[entity]){ cache[entity] = await api('/api/' + entity); registerRows(entity, cache[entity]); }
+  return cache[entity];
+}
+function refLabel(entity, r){
+  if (entity === 'units')
+    return `${r.name}${r.property_name ? ' — ' + r.property_name : ''} (${r.status || ''}${r.rent ? ' · ' + money(r.rent) + '/شهر' : ''})`;
+  if (entity === 'tenants') return r.name + (r.phone ? ' — ' + r.phone : '');
+  if (entity === 'properties') return r.name + (r.city ? ' — ' + r.city : '');
+  return r.name || ('#' + r.id);
+}
+function fieldHtml([key,label,type,opts,req,hint], value, refRows){
+  const v = value ?? '';
+  const id = 'f-' + key;
+  const wide = (type === 'textarea') ? ' full' : '';
+  let control;
+  if (type && type.startsWith('ref:')){
+    const entity = type.slice(4);
+    control = `<select id="${id}" ${req ? 'aria-required="true"' : ''}>
+      <option value="">— اختر ${esc(label.replace(' (اختياري)',''))} —</option>
+      ${(refRows || []).map(r => `<option value="${r.id}" ${String(r.id) === String(v) ? 'selected' : ''}>${esc(refLabel(entity, r))}</option>`).join('')}
+    </select>`;
+  } else if (type === 'select'){
+    control = `<select id="${id}">${opts.map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  } else if (type === 'textarea'){
+    control = `<textarea id="${id}" rows="2">${esc(v)}</textarea>`;
+  } else {
+    const isNum = type === 'number';
+    const ltr = ['tel','email'].includes(type) || /deed|meter|national|contract_number/.test(key);
+    control = `<input id="${id}" type="${type || 'text'}" value="${esc(type === 'date' ? dstr(v) === '—' ? '' : dstr(v) : v)}"
+      ${isNum ? 'inputmode="decimal" step="any" min="0"' : ''}
+      ${key === 'phone' ? 'inputmode="tel" autocomplete="tel"' : ''}
+      ${key === 'email' ? 'autocomplete="email"' : ''}
+      ${ltr ? 'dir="ltr" style="text-align:left"' : ''} ${req ? 'aria-required="true"' : ''}>`;
+  }
+  return `<div class="field${wide}" data-field="${key}">
+    <label for="${id}">${esc(label)}${req ? ' <span class="req">*</span>' : ''}</label>
+    ${control}
+    ${hint ? `<div class="hint" id="hint-${id}">${esc(hint)}</div>` : ''}
+    <p class="ferr" id="err-${id}"></p></div>`;
+}
+let formState = null; // {entity, id, endAuto, rentAuto, quickTenant}
+async function openForm(entity, id, preset = {}){
+  const cfg = FORMS[entity];
+  const row = id ? ((ROWS[entity] || {})[id] || null) : null;
+  openModal(mhead(cfg.icon, (row ? 'تعديل ' : 'إضافة ') + cfg.title) +
+    [88,64,76].map(w => `<div class="skel skel-line" style="width:${w}%"></div>`).join(''));
+  const refs = {};
+  try {
+    for (const [key,,type] of [...cfg.main, ...cfg.extra])
+      if (type && type.startsWith('ref:')) refs[key] = await refOptions(type.slice(4));
+  } catch(e){ closeModal(); toast(e.message, 'error'); return; }
+  /* عقد جديد: الوحدات المتاحة فقط */
+  if (entity === 'contracts' && !row)
+    refs.unit_id = (refs.unit_id || []).filter(u => u.status === 'متاحة');
+  const values = { ...(row || {}), ...preset };
+  if (!row && entity === 'contracts'){
+    values.start_date = values.start_date || todayStr();
+    if (!values.end_date){ const d = new Date(values.start_date); d.setFullYear(d.getFullYear() + 1);
+      values.end_date = d.toISOString().slice(0,10); }
+  }
+  if (!row && entity === 'expenses') values.expense_date = values.expense_date || todayStr();
+  const build = fields => fields.map(f => fieldHtml(f, values[f[0]], refs[f[0]])).join('');
+  openModal(mhead(cfg.icon, (row ? 'تعديل ' : 'إضافة ') + cfg.title,
+      row ? 'عدّل البيانات ثم احفظ' : 'الحقول المعلّمة بـ * مطلوبة') + `
+    <div class="draftchip" id="draftChip">${icon('info','sm')}<span style="flex:1">تمت استعادة مسودة سابقة لم تُحفظ بعد</span>
+      <button type="button" id="draftDiscard">تجاهل المسودة</button></div>
+    <form id="entityForm" novalidate>
+      <div class="formgrid">${build(cfg.main)}</div>
+      <div id="formExtra1"></div>
+      <details class="extra" ${row ? 'open' : ''}>
+        <summary>${icon('plus','sm')}بيانات إضافية (اختياري)${icon('chev','sm chev')}</summary>
+        <div class="formgrid" style="margin-top:8px">${build(cfg.extra)}</div>
+      </details>
+      <div id="formExtra2"></div>
+      <div class="mfoot">
+        <button class="btn" type="submit" id="formSave">${icon('save')}${row ? 'حفظ التعديلات' : 'حفظ ' + cfg.title}</button>
+        <button class="btn light" type="button" onclick="closeModal()">إلغاء</button>
+      </div>
+    </form>`, {wide: entity === 'contracts'});
+  formState = {entity, id: row ? row.id : null, endAuto: !row, rentAuto: false, quickTenant: false};
+  if (entity === 'contracts') bindContractLogic(row, refs);
+  if (!row) restoreDraft(entity, preset);
+  $('#entityForm').addEventListener('input', () => { if (!row) saveDraft(entity); });
+  $('#entityForm').addEventListener('change', () => { if (!row) saveDraft(entity); });
+  $('#entityForm').addEventListener('submit', e => { e.preventDefault(); saveForm(entity, row ? row.id : null); });
+  const firstReq = $('#entityForm').querySelector('input:not([type=hidden]),select,textarea');
+  if (firstReq) setTimeout(() => firstReq.focus(), 50);
+}
+/* ---- مسودة النموذج ---- */
+const draftKey = entity => 'amlak-draft-' + entity;
+function saveDraft(entity){
+  const data = {};
+  $$('#entityForm [id^="f-"], #entityForm [id^="qt-"]').forEach(el => { data[el.id] = el.value; });
+  data.__quickTenant = formState && formState.quickTenant ? 1 : '';
+  try { localStorage.setItem(draftKey(entity), JSON.stringify(data)); } catch {}
+}
+function restoreDraft(entity, preset){
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem(draftKey(entity)) || 'null'); } catch {}
+  if (!data || !Object.values(data).some(v => String(v || '').trim())) return;
+  Object.entries(data).forEach(([id, v]) => {
+    const el = document.getElementById(id);
+    if (!el || v === '') return;
+    const key = id.replace(/^f-/, '');
+    if (preset && preset[key] !== undefined) return; /* اختيار صريح (وحدة شاغرة مثلًا) يتغلب على المسودة */
+    el.value = v;
+  });
+  if (data.__quickTenant && entity === 'contracts') toggleQuickTenant(true);
+  if (entity === 'contracts'){ formState.endAuto = false; updateContractPreview(); }
+  const chip = $('#draftChip'); if (chip) chip.classList.add('on');
+  const discard = $('#draftDiscard');
+  if (discard) discard.onclick = () => {
+    try { localStorage.removeItem(draftKey(entity)); } catch {}
+    closeModal(); openForm(entity, null, preset);
+    toast('تم تجاهل المسودة','info');
+  };
+}
+function clearDraft(entity){ try { localStorage.removeItem(draftKey(entity)); } catch {} }
+
+/* ---- منطق نموذج العقد ---- */
+function bindContractLogic(row, refs){
+  const unitSel = $('#f-unit_id'), rentInp = $('#f-rent_amount'),
+        startInp = $('#f-start_date'), endInp = $('#f-end_date'), cycleSel = $('#f-payment_cycle');
+  /* مستأجر جديد سريع */
+  if (!row){
+    const tenantField = document.querySelector('[data-field="tenant_id"]');
+    const btnWrap = document.createElement('div');
+    btnWrap.className = 'field full'; btnWrap.style.marginTop = '-6px';
+    btnWrap.innerHTML = `<button type="button" class="chipbtn" id="qtToggle">${icon('plus','sm')}مستأجر جديد غير موجود في القائمة</button>`;
+    tenantField.after(btnWrap);
+    const panel = document.createElement('div');
+    panel.className = 'quickpanel'; panel.id = 'qtPanel';
+    panel.innerHTML = `<b style="display:block;margin-bottom:12px">بيانات المستأجر الجديد — سيُحفظ مع العقد مباشرة</b>
+      <div class="formgrid">
+        <div class="field"><label for="qt-name">اسم المستأجر <span class="req">*</span></label>
+          <input id="qt-name" autocomplete="name"><p class="ferr" id="err-qt-name"></p></div>
+        <div class="field"><label for="qt-phone">رقم الجوال</label>
+          <input id="qt-phone" type="tel" inputmode="tel" dir="ltr" style="text-align:left"><p class="ferr" id="err-qt-phone"></p></div>
+      </div>`;
+    btnWrap.after(panel);
+    $('#qtToggle').onclick = () => toggleQuickTenant();
+  }
+  /* معاينة الأقساط / تنبيه التعديل */
+  $('#formExtra2').innerHTML = row
+    ? `<div class="previewbox" style="background:var(--amber-bg);border-color:var(--gold-100)">
+         <h4>${icon('info')}ملاحظة مهمة</h4>
+         <div>تعديل بيانات العقد لا يعيد توليد الأقساط الحالية. إن غيّرت الإيجار أو المدة فراجع الأقساط من زر «الأقساط» في قائمة العقود.</div></div>`
+    : `<div class="previewbox" id="contractPreview" aria-live="polite"></div>`;
+  const unitsById = Object.fromEntries((refs.unit_id || []).map(u => [u.id, u]));
+  if (!row && !(refs.unit_id || []).length){
+    const hint = document.createElement('div');
+    hint.className = 'hint'; hint.style.color = 'var(--amber)'; hint.style.fontWeight = '700';
+    hint.textContent = 'لا توجد وحدات متاحة حاليًا — أضف وحدة أو غيّر حالة وحدة إلى «متاحة» أولًا.';
+    unitSel.closest('.field').appendChild(hint);
+  }
+  unitSel.addEventListener('change', () => {
+    const u = unitsById[unitSel.value];
+    if (!row && u && num(u.rent) > 0 && (!rentInp.value || formState.rentAuto)){
+      rentInp.value = Math.round(num(u.rent) * 12 * 100) / 100;
+      formState.rentAuto = true;
+      const h = $('#hint-f-rent_amount');
+      if (h) h.textContent = `تمت تعبئته من إيجار الوحدة الشهري (${money(u.rent)}) × 12 — تقدر تعدّله`;
+      clearFieldError('f-rent_amount');
+    }
+    updateContractPreview();
+  });
+  rentInp.addEventListener('input', () => { formState.rentAuto = false; updateContractPreview(); });
+  startInp.addEventListener('change', () => {
+    if (formState.endAuto && startInp.value){
+      const d = new Date(startInp.value); d.setFullYear(d.getFullYear() + 1);
+      endInp.value = d.toISOString().slice(0,10); clearFieldError('f-end_date');
+    }
+    updateContractPreview();
+  });
+  endInp.addEventListener('input', () => { formState.endAuto = false; updateContractPreview(); });
+  cycleSel.addEventListener('change', updateContractPreview);
+  if (unitSel.value) unitSel.dispatchEvent(new Event('change'));
+  updateContractPreview();
+}
+function toggleQuickTenant(force){
+  const panel = $('#qtPanel'); if (!panel) return;
+  formState.quickTenant = force !== undefined ? force : !formState.quickTenant;
+  panel.classList.toggle('on', formState.quickTenant);
+  const sel = $('#f-tenant_id');
+  sel.disabled = formState.quickTenant;
+  if (formState.quickTenant){ clearFieldError('f-tenant_id'); setTimeout(() => $('#qt-name').focus(), 40); }
+  $('#qtToggle').innerHTML = formState.quickTenant
+    ? icon('x','sm') + 'إلغاء — اختيار مستأجر موجود'
+    : icon('plus','sm') + 'مستأجر جديد غير موجود في القائمة';
+  saveDraft('contracts');
+}
+function contractPreviewCalc(){
+  const start = $('#f-start_date')?.value, end = $('#f-end_date')?.value,
+        rent = num($('#f-rent_amount')?.value), cycle = $('#f-payment_cycle')?.value;
+  const step = {'شهري':1,'ربع سنوي':3,'نصف سنوي':6,'سنوي':12}[cycle] || 1;
+  if (!start || !end || !(new Date(end) > new Date(start)) || rent <= 0) return null;
+  const per = Math.round((rent / (12 / step)) * 100) / 100;
+  let count = 0, d = new Date(start), last = null;
+  while (d < new Date(end) && count < 120){ last = new Date(d); d = new Date(d); d.setMonth(d.getMonth() + step); count++; }
+  return {count, per, total: Math.round(per * count * 100) / 100, first: start, last: last && last.toISOString().slice(0,10), cycle};
+}
+function updateContractPreview(){
+  const box = $('#contractPreview'); if (!box) return;
+  const p = contractPreviewCalc();
+  if (!p){
+    box.innerHTML = `<h4>${icon('calendar')}معاينة الأقساط</h4>
+      <div class="muted">اختر الوحدة والتواريخ والإيجار وستظهر هنا عدد الأقساط وقيمة كل قسط قبل الحفظ.</div>`;
+    return;
+  }
+  const rent = num($('#f-rent_amount').value);
+  const diffWarn = Math.abs(p.total - rent) > 1
+    ? `<div style="margin-top:10px;color:var(--amber);font-weight:700">${icon('alert','sm')}
+       انتبه: مجموع الأقساط (${money(p.total)}) يختلف عن الإيجار السنوي لأن مدة العقد ليست سنة كاملة.</div>` : '';
+  box.innerHTML = `<h4>${icon('calendar')}معاينة الأقساط قبل الحفظ</h4>
+    <div class="kv">
+      <div><div class="k">عدد الأقساط</div><div class="v">${p.count} قسط</div></div>
+      <div><div class="k">قيمة القسط (${esc(p.cycle)})</div><div class="v">${money(p.per)}</div></div>
+      <div><div class="k">أول استحقاق</div><div class="v ltr" style="font-size:16.5px">${p.first}</div></div>
+      <div><div class="k">آخر استحقاق</div><div class="v ltr" style="font-size:16.5px">${p.last || '—'}</div></div>
+    </div>${diffWarn}`;
+}
+/* ---- تحقق وحفظ النماذج ---- */
+function validateForm(entity){
+  const cfg = FORMS[entity], body = {};
+  let firstBad = null;
+  const fail = (id, msg) => { setFieldError(id, msg); if (!firstBad) firstBad = id; };
+  for (const [key,label,type,opts,req] of [...cfg.main, ...cfg.extra]){
+    const el = document.getElementById('f-' + key);
+    if (!el) continue;
+    const val = el.value.trim();
+    const skipReq = entity === 'contracts' && key === 'tenant_id' && formState && formState.quickTenant;
+    if (req && !val && !skipReq){ fail('f-' + key, 'هذا الحقل مطلوب: ' + label); continue; }
+    if (val !== ''){
+      if (type === 'number' || (type && type.startsWith('ref:'))){
+        const n = Number(val);
+        if (isNaN(n)){ fail('f-' + key, 'أدخل رقمًا صحيحًا'); continue; }
+        if (POSITIVE_FIELDS.includes(key) && n <= 0){ fail('f-' + key, 'يجب أن يكون المبلغ أكبر من صفر'); continue; }
+        if (NONNEG_FIELDS.includes(key) && n < 0){ fail('f-' + key, 'لا يمكن أن تكون القيمة سالبة'); continue; }
+        body[key] = n;
+      } else {
+        if (key === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){ fail('f-' + key, 'صيغة البريد الإلكتروني غير صحيحة'); continue; }
+        if (key === 'phone' && val.replace(/\D/g,'').length < 9){ fail('f-' + key, 'رقم الجوال قصير — تأكد منه'); continue; }
+        body[key] = val;
+      }
+    } else if (formState && formState.id){
+      body[key] = ''; /* تعديل: إرسال فارغ لمسح القيمة عند الخادم */
+    }
+  }
+  if (entity === 'contracts'){
+    const s = $('#f-start_date').value, e = $('#f-end_date').value;
+    if (s && e && !(new Date(e) > new Date(s))) fail('f-end_date','تاريخ النهاية يجب أن يكون بعد تاريخ البداية');
+    if (formState && formState.quickTenant){
+      if (!$('#qt-name').value.trim()) fail('qt-name','أدخل اسم المستأجر الجديد');
+      const ph = $('#qt-phone').value.trim();
+      if (ph && ph.replace(/\D/g,'').length < 9) fail('qt-phone','رقم الجوال قصير — تأكد منه');
+    }
+  }
+  if (firstBad){ document.getElementById(firstBad).focus(); return null; }
+  return body;
+}
+async function saveForm(entity, id){
+  const btn = $('#formSave'); if (btn && btn.disabled) return;
+  const body = validateForm(entity);
+  if (!body) return;
+  busy(btn, true);
+  try {
+    if (entity === 'contracts' && formState && formState.quickTenant && !id){
+      if (!formState.createdTenantId){
+        const t = await api('/api/tenants', {method:'POST',
+          body:{name:$('#qt-name').value.trim(), phone:$('#qt-phone').value.trim() || undefined}});
+        formState.createdTenantId = t.id; cache = {};
+        toast('تمت إضافة المستأجر «' + t.name + '»');
+      }
+      body.tenant_id = formState.createdTenantId;
+    }
+    if (id){
+      await api('/api/' + entity + '/' + id, {method:'PUT', body});
+      toast('تم حفظ التعديلات بنجاح');
+    } else {
+      const row = await api('/api/' + entity, {method:'POST', body});
+      clearDraft(entity);
+      if (entity === 'contracts' && row.installments_created !== undefined)
+        toast('تم إنشاء العقد وتوليد ' + row.installments_created + ' قسط');
+      else toast('تمت إضافة ' + FORMS[entity].title + ' بنجاح');
+    }
+    cache = {}; closeModal(); refresh();
+  } catch(e){
+    if (!applyServerError(e)) { /* toast داخل applyServerError */ }
+  } finally { busy(btn, false); }
+}
+
+/* ================= المرفقات ================= */
+async function attachUI(entity, id){
+  const row = (ROWS[entity] || {})[id] || {};
+  openModal(mhead('clip','المرفقات', row.name || row.title || '') +
+    [80,60].map(w => `<div class="skel skel-line" style="width:${w}%"></div>`).join(''));
+  let list;
+  try { list = await api(`/api/attachments?entity=${entity}&entity_id=${id}`); }
+  catch(e){ closeModal(); toast(e.message,'error'); return; }
+  openModal(mhead('clip','المرفقات', row.name || row.title || '') + `
+    ${list.length ? list.map(a => `<div class="listrow">
+        <div class="avatar" style="border-radius:12px">${icon('file')}</div>
+        <div class="grow"><b>${esc(a.filename || 'مرفق')}</b>
+          <div class="muted small">رُفع في <span class="ltr">${dstr(a.created_at)}</span></div></div>
+        <a class="btn small light" href="/api/attachments/${a.id}/download" aria-label="تنزيل ${esc(a.filename || 'المرفق')}">
+          ${icon('download','sm')}تنزيل</a></div>`).join('')
+      : emptyState('clip','لا توجد مرفقات بعد','ارفع صورة الصك أو العقد أو إيصال التحويل ليبقى محفوظًا مع السجل')}
+    <div class="field" style="margin-top:18px">
+      <label for="att-file">إرفاق ملف جديد</label>
+      <input type="file" id="att-file" accept="image/*,.pdf">
+      <div class="hint">صور أو PDF — حتى 12 ميغابايت تقريبًا</div>
+      <div class="fileprev" id="att-prev"></div>
+      <p class="ferr" id="err-att-file"></p>
+    </div>
+    <div class="mfoot">
+      <button class="btn" id="attUpload" type="button">${icon('upload')}رفع الملف</button>
+      <button class="btn light" type="button" onclick="closeModal()">إغلاق</button>
+    </div>`);
+  $('#att-file').addEventListener('change', e => previewFile(e.target.files[0], '#att-prev'));
+  $('#attUpload').onclick = () => uploadAttach(entity, id);
+}
+function previewFile(file, sel){
+  const box = $(sel); if (!box) return;
+  if (!file){ box.classList.remove('on'); box.innerHTML = ''; return; }
+  if (file.type.startsWith('image/')){
+    const url = URL.createObjectURL(file);
+    box.innerHTML = `<img src="${url}" alt="معاينة ${esc(file.name)}">
+      <div class="muted small" style="margin-top:6px">${esc(file.name)}</div>`;
+  } else {
+    box.innerHTML = `<div class="row">${icon('file')}<b>${esc(file.name)}</b>
+      <span class="muted small">${(file.size/1024).toFixed(0)} كيلوبايت</span></div>`;
+  }
+  box.classList.add('on');
+}
+function readAsDataUrl(file){
+  return new Promise((resolve, reject) => {
+    const rd = new FileReader();
+    rd.onload = () => resolve(rd.result); rd.onerror = reject;
+    rd.readAsDataURL(file);
+  });
+}
+async function uploadAttach(entity, id){
+  const btn = $('#attUpload'); if (btn.disabled) return;
+  const f = $('#att-file').files[0];
+  if (!f){ setFieldError('att-file','اختر ملفًا أولًا'); return; }
+  if (f.size > 12 * 1024 * 1024){ setFieldError('att-file','الملف كبير جدًا (أكثر من 12 ميغابايت) — صغّر الصورة وحاول مجددًا'); return; }
+  busy(btn, true, 'جارٍ الرفع…');
+  try {
+    const data = await readAsDataUrl(f);
+    await api('/api/attachments', {method:'POST',
+      body:{entity, entity_id:id, filename:f.name, mime:f.type, data}});
+    toast('تم رفع المرفق بنجاح'); attachUI(entity, id);
+  } catch(e){ toast(e.message,'error'); busy(btn, false); }
+}
+
+/* ================= تسجيل السداد ================= */
+let payState = null; // {list, byId}
+async function quickPay(installmentId){
+  if (!can('finance')){ toast('ليس لديك صلاحية قسم المالية لتسجيل السداد','info'); return; }
+  openModal(mhead('money','تسجيل سداد','اختر القسط والمبلغ ثم أكّد لإصدار السند') +
+    [85,65,75].map(w => `<div class="skel skel-line" style="width:${w}%"></div>`).join(''));
+  let due;
+  try { due = await api('/api/installments?status=due'); }
+  catch(e){ closeModal(); toast(e.message,'error'); return; }
+  registerInst(due);
+  let list = [...due];
+  if (installmentId && !list.some(i => i.id === installmentId)){
+    if (INST[installmentId]) list.unshift(INST[installmentId]);
+    else {
+      try { const all = await api('/api/installments'); registerInst(all);
+        const found = all.find(i => i.id === installmentId);
+        if (found) list.unshift(found);
+      } catch {}
+    }
+  }
+  list = list.filter(i => num(i.amount) - num(i.paid_amount) > 0.001)
+             .sort((a,b) => String(a.due_date).localeCompare(String(b.due_date)));
+  if (!list.length){
+    openModal(mhead('checkCircle','لا أقساط مستحقة','كل الأقساط المستحقة حتى اليوم مسددة') +
+      emptyState('checkCircle','ممتاز — لا شيء مستحق الآن','عندما يحين استحقاق قسط جديد سيظهر هنا وفي لوحة الأولويات') +
+      `<div class="mfoot"><button class="btn" type="button" onclick="closeModal()">حسنًا</button></div>`);
+    return;
+  }
+  payState = {list, byId:Object.fromEntries(list.map(i => [i.id, i]))};
+  const selected = installmentId && payState.byId[installmentId] ? installmentId : list[0].id;
+  openModal(mhead('money','تسجيل سداد','اختر القسط والمبلغ ثم أكّد لإصدار السند') + `
+    <form id="payForm" novalidate>
+      <div class="field">
+        <label for="pay-inst">القسط المستحق <span class="req">*</span></label>
+        <select id="pay-inst">
+          ${list.map(i => {
+            const rem = num(i.amount) - num(i.paid_amount), late = daysUntil(i.due_date);
+            return `<option value="${i.id}" ${i.id === selected ? 'selected' : ''}>
+              ${esc(i.tenant_name || '')} — ${esc(i.unit_name || '')} — قسط ${i.seq} — المتبقي ${money(rem)}${late < 0 ? ' — متأخر ' + (-late) + ' يوم' : ''}</option>`;
+          }).join('')}
+        </select><p class="ferr" id="err-pay-inst"></p>
+      </div>
+      <div class="previewbox" id="paySummary" aria-live="polite"></div>
+      <div class="field">
+        <label for="pay-amount">المبلغ المدفوع (ر.س) <span class="req">*</span></label>
+        <input id="pay-amount" type="number" inputmode="decimal" step="any" min="0">
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="chipbtn" id="payFull">سداد كامل</button>
+          <button type="button" class="chipbtn" id="payHalf">سداد النصف</button>
+          <span class="muted small" id="payAfter"></span>
+        </div>
+        <p class="ferr" id="err-pay-amount"></p>
+      </div>
+      <div class="field">
+        <label id="payMethodLbl">طريقة الدفع</label>
+        <div class="seg" role="radiogroup" aria-labelledby="payMethodLbl">
+          ${['تحويل بنكي','نقدًا','شبكة','شيك'].map((m,i) => `<label>
+            <input type="radio" name="pay-method" value="${m}" ${i === 0 ? 'checked' : ''}>
+            <span class="pill">${m}</span></label>`).join('')}
+        </div>
+      </div>
+      <div class="field">
+        <label for="pay-file">صورة التحويل (اختياري)</label>
+        <input type="file" id="pay-file" accept="image/*">
+        <div class="fileprev" id="pay-prev"></div>
+        <p class="ferr" id="err-pay-file"></p>
+      </div>
+      <div class="mfoot">
+        <button class="btn gold" type="submit" id="paySave">${icon('receipt')}تأكيد السداد وإصدار السند</button>
+        <button class="btn light" type="button" onclick="closeModal()">إلغاء</button>
+      </div>
+    </form>`);
+  const sel = $('#pay-inst'), amt = $('#pay-amount');
+  const current = () => payState.byId[sel.value];
+  const remaining = () => { const i = current(); return i ? num(i.amount) - num(i.paid_amount) : 0; };
+  function renderSummary(fillAmount){
+    const i = current(); if (!i) return;
+    const rem = remaining(), late = daysUntil(i.due_date);
+    $('#paySummary').innerHTML = `<h4>${icon('file')}تفاصيل القسط</h4>
+      <div class="kv">
+        <div><div class="k">المستأجر / الوحدة</div><div class="v" style="font-size:16.5px">${esc(i.tenant_name || '—')} · ${esc(i.unit_name || '—')}</div></div>
+        <div><div class="k">الاستحقاق</div><div class="v" style="font-size:16.5px"><span class="ltr">${dstr(i.due_date)}</span>
+          ${late < 0 ? `<span class="badge red">متأخر ${-late} يوم</span>` : late === 0 ? '<span class="badge amber">اليوم</span>' : ''}</div></div>
+        <div><div class="k">قيمة القسط</div><div class="v">${money(i.amount)}</div></div>
+        <div><div class="k">المسدد منه</div><div class="v">${money(i.paid_amount)}</div></div>
+        <div><div class="k">المتبقي</div><div class="v" style="color:var(--red)">${money(rem)}</div></div>
+      </div>`;
+    amt.max = rem;
+    if (fillAmount) amt.value = Math.round(rem * 100) / 100;
+    renderAfter();
+  }
+  function renderAfter(){
+    const rem = remaining(), v = num(amt.value);
+    const after = $('#payAfter');
+    if (!v){ after.textContent = ''; return; }
+    if (v > rem + 0.001){ after.innerHTML = `<span class="red" style="font-weight:700">المبلغ أكبر من المتبقي (${money(rem)})</span>`; return; }
+    after.textContent = v >= rem - 0.001 ? 'سيُسدد القسط بالكامل' : 'سيتبقى على القسط ' + money(rem - v);
+  }
+  sel.addEventListener('change', () => { clearFieldError('pay-amount'); renderSummary(true); });
+  amt.addEventListener('input', renderAfter);
+  $('#payFull').onclick = () => { amt.value = Math.round(remaining() * 100) / 100; clearFieldError('pay-amount'); renderAfter(); amt.focus(); };
+  $('#payHalf').onclick = () => { amt.value = Math.round(remaining() / 2 * 100) / 100; clearFieldError('pay-amount'); renderAfter(); amt.focus(); };
+  $('#pay-file').addEventListener('change', e => previewFile(e.target.files[0], '#pay-prev'));
+  renderSummary(true);
+  $('#payForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#paySave'); if (btn.disabled) return;
+    const i = current(), rem = remaining(), v = num(amt.value);
+    if (!i){ setFieldError('pay-inst','اختر القسط'); return; }
+    if (!v || v <= 0){ setFieldError('pay-amount','أدخل مبلغًا أكبر من صفر'); amt.focus(); return; }
+    if (v > rem + 0.001){ setFieldError('pay-amount','المبلغ أكبر من المتبقي على القسط (' + money(rem) + ')'); amt.focus(); return; }
+    const f = $('#pay-file').files[0];
+    if (f && f.size > 12 * 1024 * 1024){ setFieldError('pay-file','الصورة كبيرة جدًا (أكثر من 12 ميغابايت)'); return; }
+    busy(btn, true, 'جارٍ تسجيل السداد…');
+    try {
+      const body = {installment_id:Number(sel.value), amount:v,
+        method:document.querySelector('input[name="pay-method"]:checked').value};
+      if (f) body.attachment = {filename:f.name, mime:f.type, data:await readAsDataUrl(f)};
+      const r = await api('/api/payments', {method:'POST', body});
+      cache = {}; toast('تم تسجيل السداد وإصدار السند');
+      showReceipt(r); refresh();
+    } catch(err){ applyServerError(err); busy(btn, false); }
+  });
+}
+function receiptHtml(r){
+  const p = r.payment || {}, c = r.contract || {};
+  return `<div class="receipt">
+    <div class="muted" style="font-weight:700">سند قبض</div>
+    <div class="rnum">${esc(p.receipt_number || '—')}</div>
+    <table><tbody>
+      <tr><td data-label="">المستأجر</td><td data-label=""><b>${esc(c.tenant_name || '—')}</b></td></tr>
+      <tr><td data-label="">الوحدة</td><td data-label="">${esc(c.unit_name || '—')}</td></tr>
+      <tr><td data-label="">المبلغ المستلم</td><td data-label=""><b style="font-size:19px">${money(p.amount)}</b></td></tr>
+      <tr><td data-label="">طريقة الدفع</td><td data-label="">${esc(p.method || '—')}</td></tr>
+      <tr><td data-label="">التاريخ</td><td data-label=""><span class="ltr">${dstr(p.paid_at)}</span></td></tr>
+      <tr><td data-label="">المتبقي على العقد</td><td data-label=""><b>${money(r.remaining)}</b></td></tr>
+    </tbody></table></div>`;
+}
+function showReceipt(r){
+  openModal(mhead('receipt','تم السداد بنجاح','هذا هو سند القبض — تقدر تطبعه أو تحفظه') +
+    receiptHtml(r) + `
+    <div class="mfoot">
+      <button class="btn" type="button" id="printReceipt">${icon('printer')}طباعة السند</button>
+      <button class="btn light" type="button" onclick="closeModal()">إغلاق</button>
+    </div>`);
+  $('#printReceipt').onclick = () => printHtml('سند قبض', (r.payment || {}).receipt_number || '', receiptHtml(r));
+}
+
+/* ================= كشف حساب مستأجر / أقساط عقد ================= */
+async function statement(tenantId){
+  openModal(mhead('file','كشف حساب') + [85,65].map(w => `<div class="skel skel-line" style="width:${w}%"></div>`).join(''), {wide:true});
+  let s;
+  try { s = await api('/api/tenants/' + tenantId + '/statement'); }
+  catch(e){ closeModal(); toast(e.message,'error'); return; }
+  (s.installments || []).forEach(i => INST[i.id] = {...i, tenant_name:s.tenant.name,
+    unit_name:(s.contracts.find(c => c.id === i.contract_id) || {}).unit_name || ''});
+  const body = `
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+      ${statCard('file','إجمالي المستحق', money(s.totals.due))}
+      ${statCard('checkCircle','المسدد', money(s.totals.paid))}
+      ${statCard('clock','المتبقي', money(s.totals.remaining), '', num(s.totals.remaining) > 0 ? 'bad' : '')}
+    </div>
+    <h3>${icon('file')}العقود</h3>
+    ${tbl(['رقم العقد','الوحدة','من','إلى','الإيجار السنوي','الحالة'],
+      (s.contracts || []).map(c => [esc(c.contract_number || ('#' + c.id)), esc(c.unit_name || '—'),
+        `<span class="ltr">${dstr(c.start_date)}</span>`, `<span class="ltr">${dstr(c.end_date)}</span>`,
+        money(c.rent_amount), statusBadge(c.status)]),
+      emptyState('file','لا عقود لهذا المستأجر',''))}
+    <h3 style="margin-top:20px">${icon('calendar')}الأقساط</h3>
+    ${tbl(['القسط','الاستحقاق','المبلغ','المسدد','المتبقي','الحالة',''],
+      (s.installments || []).map(i => {
+        const rem = num(i.amount) - num(i.paid_amount), late = daysUntil(i.due_date);
+        return [i.seq, `<span class="ltr ${rem > 0 && late < 0 ? 'red' : ''}" style="${rem > 0 && late < 0 ? 'font-weight:800' : ''}">${dstr(i.due_date)}</span>`,
+          money(i.amount), money(i.paid_amount), `<b>${money(rem)}</b>`,
+          statusBadge(rem > 0 && late < 0 ? 'متأخر' : i.status),
+          rem > 0 && can('finance') ? `<div class="actions"><button class="btn small" onclick="quickPay(${i.id})">${icon('money','sm')}سداد</button></div>` : ''];
+      }),
+      emptyState('calendar','لا أقساط بعد','ستظهر الأقساط هنا عند إنشاء عقد للمستأجر'))}
+    <h3 style="margin-top:20px">${icon('receipt')}السدادات</h3>
+    ${tbl(['السند','التاريخ','المبلغ','الطريقة'],
+      (s.payments || []).map(p => [esc(p.receipt_number || '—'), `<span class="ltr">${dstr(p.paid_at)}</span>`,
+        `<b>${money(p.amount)}</b>`, esc(p.method || '—')]),
+      emptyState('receipt','لا سدادات بعد',''))}`;
+  openModal(mhead('file','كشف حساب: ' + (s.tenant.name || ''),
+      [s.tenant.phone, s.tenant.national_id && ('هوية ' + s.tenant.national_id)].filter(Boolean).join(' · ')) +
+    body + `<div class="mfoot">
+      <button class="btn light" type="button" id="printStatement">${icon('printer')}طباعة كشف الحساب</button>
+      <button class="btn" type="button" onclick="closeModal()">إغلاق</button></div>`, {wide:true});
+  $('#printStatement').onclick = () =>
+    printHtml('كشف حساب مستأجر', s.tenant.name + (s.tenant.phone ? ' · ' + s.tenant.phone : ''), body);
+}
+async function contractInstallments(contractId){
+  openModal(mhead('calendar','أقساط العقد') + [85,65].map(w => `<div class="skel skel-line" style="width:${w}%"></div>`).join(''), {wide:true});
+  let inst;
+  try { inst = await api('/api/installments?contract_id=' + contractId); }
+  catch(e){ closeModal(); toast(e.message,'error'); return; }
+  registerInst(inst);
+  const total = inst.reduce((s,i) => s + num(i.amount), 0);
+  const paid = inst.reduce((s,i) => s + num(i.paid_amount), 0);
+  const first = inst[0] || {};
+  openModal(mhead('calendar','أقساط العقد' + (first.contract_number ? ' ' + first.contract_number : ''),
+      [first.tenant_name, first.unit_name].filter(Boolean).join(' · ')) + `
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      ${statCard('file','إجمالي الأقساط', money(total), inst.length + ' قسط')}
+      ${statCard('checkCircle','المسدد', money(paid))}
+      ${statCard('clock','المتبقي', money(total - paid), '', total - paid > 0 ? 'warn' : '')}
+    </div>
+    ${tbl(['القسط','الاستحقاق','المبلغ','المسدد','المتبقي','الحالة',''],
+      inst.map(i => {
+        const rem = num(i.amount) - num(i.paid_amount), late = daysUntil(i.due_date);
+        return [i.seq, `<span class="ltr ${rem > 0 && late < 0 ? 'red' : ''}" style="${rem > 0 && late < 0 ? 'font-weight:800' : ''}">${dstr(i.due_date)}</span>` +
+            (rem > 0 && late < 0 ? ` <span class="badge red">متأخر ${-late} يوم</span>` : ''),
+          money(i.amount), money(i.paid_amount), `<b>${money(rem)}</b>`,
+          statusBadge(rem > 0 && late < 0 ? 'متأخر' : i.status),
+          rem > 0 ? `<div class="actions"><button class="btn small" onclick="quickPay(${i.id})">${icon('money','sm')}سداد</button></div>` : ''];
+      }),
+      emptyState('calendar','لا أقساط لهذا العقد','قد تكون تواريخ العقد غير مكتملة — راجع بيانات العقد'))}
+    <div class="mfoot"><button class="btn" type="button" onclick="closeModal()">إغلاق</button></div>`, {wide:true});
+}
+
+/* ================= الأقسام ================= */
+let dashState = {month: todayStr().slice(0,7), property_id:''};
+const VIEWS = {
+
+/* ---------- الرئيسية ---------- */
+async dashboard(){
+  const qs = '?month=' + dashState.month + (dashState.property_id ? '&property_id=' + dashState.property_id : '');
+  const [d, overdue, props] = await Promise.all([
+    api('/api/dashboard' + qs),
+    can('finance') ? api('/api/installments?status=overdue').catch(() => []) : Promise.resolve([]),
+    refOptions('properties').catch(() => null),
+  ]);
+  registerInst(overdue);
+  const allUnits = d.units || [];
+  registerRows('units', allUnits);
+  const propOptions = props && props.length ? props
+    : [...new Map(allUnits.filter(u => u.property_id).map(u => [u.property_id, {id:u.property_id, name:u.property_name}])).values()];
+  const units = dashState.property_id
+    ? allUnits.filter(u => String(u.property_id) === String(dashState.property_id)) : allUnits;
+  const rented = units.filter(u => u.status === 'مؤجرة').length;
+  const vacant = units.filter(u => u.status === 'متاحة');
+  const occ = units.length ? Math.round(rented / units.length * 100) : 0;
+  const byProperty = {};
+  units.forEach(u => { (byProperty[u.property_name || 'بدون عقار'] ||= []).push(u); });
+  const monthName = new Date(dashState.month + '-02').toLocaleDateString('ar-SA-u-ca-gregory', {month:'long', year:'numeric'});
+  const quick = [
+    can('finance') && `<button class="btn gold" onclick="quickPay()">${icon('money')}تسجيل سداد</button>`,
+    can('tenants') && `<button class="btn" onclick="openForm('contracts')">${icon('file')}عقد جديد</button>`,
+    can('tenants') && `<button class="btn light" onclick="openForm('tenants')">${icon('users')}مستأجر جديد</button>`,
+    can('finance') && `<button class="btn light" onclick="openForm('expenses')">${icon('receipt')}مصروف</button>`,
+    can('maintenance') && `<button class="btn light" onclick="openForm('maintenance')">${icon('wrench')}طلب صيانة</button>`,
+    can('properties') && `<button class="btn light" onclick="openForm('units')">${icon('door')}وحدة جديدة</button>`,
+  ].filter(Boolean).join('');
+
+  $('#content').innerHTML = `
+    <div class="toolbar noprint" role="search" aria-label="فلاتر اللوحة">
+      <div>
+        <label for="dash-month" style="margin:0 0 4px;font-size:14px">الشهر</label>
+        <input type="month" id="dash-month" value="${dashState.month}" style="width:auto"
+          onchange="dashState.month=this.value||dashState.month;refresh()">
+      </div>
+      <div>
+        <label for="dash-prop" style="margin:0 0 4px;font-size:14px">العقار</label>
+        <select id="dash-prop" onchange="dashState.property_id=this.value;refresh()">
+          <option value="">جميع العقارات</option>
+          ${propOptions.map(p => `<option value="${p.id}" ${String(p.id) === String(dashState.property_id) ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="spacer"></div>
+      <div class="muted small" style="padding-bottom:12px">${icon('calendar','sm')} ${esc(monthName)}</div>
+    </div>
+
+    <div class="grid">
+      ${statCard('money','المحصّل هذا الشهر', money(d.collected),
+        d.due && d.due.count ? `ومستحق حتى اليوم ${money(d.due.amount)} (${d.due.count} قسط)` : 'لا مستحقات متبقية حتى اليوم')}
+      ${statCard('receipt','مصاريف الشهر', money(d.expenses),
+        num(d.collected) > 0 ? 'تمثل ' + Math.round(num(d.expenses) / num(d.collected) * 100) + '% من المحصّل' : '', 'warn')}
+      ${statCard('alert','المتأخرات', money(d.overdue.amount),
+        d.overdue.count ? d.overdue.count + ' قسط متأخر يحتاج متابعة' : 'لا متأخرات — أحسنت',
+        d.overdue.count ? 'bad' : '')}
+      <div class="card stat info"><div class="top"><div class="icobox">${icon('trend','lg')}</div>
+        <div class="lbl">صافي الشهر · الإشغال</div></div>
+        <div class="big" style="${num(d.net) < 0 ? 'color:var(--red)' : ''}">${money(d.net)}</div>
+        <div class="sub">${rented} من ${units.length} وحدة مؤجرة (${occ}%)</div>
+        <div class="progress" role="progressbar" aria-valuenow="${occ}" aria-valuemin="0" aria-valuemax="100"
+          aria-label="نسبة الإشغال ${occ}%"><i style="width:${occ}%"></i></div></div>
+    </div>
+
+    ${quick ? `<div class="card noprint"><h3>${icon('spark')}إجراءات سريعة</h3>
+      <div class="row">${quick}</div></div>` : ''}
+
+    <h2 style="margin:22px 0 12px">أولويات اليوم</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start">
+      <div class="card">
+        <h3>${icon('alert')}متأخرات تحتاج سدادًا
+          ${overdue.length ? `<span class="badge red">${overdue.length}</span>` : ''}</h3>
+        ${overdue.length ? overdue.slice(0,6).map(i => {
+            const rem = num(i.amount) - num(i.paid_amount), late = -(daysUntil(i.due_date) || 0);
+            return `<div class="listrow">
+              <div class="avatar">${esc(initials(i.tenant_name))}</div>
+              <div class="grow"><b>${esc(i.tenant_name || '—')}</b>
+                <div class="muted small">${esc(i.unit_name || '')} · قسط ${i.seq} · متأخر ${late} يوم</div></div>
+              <div style="text-align:left"><b class="red">${money(rem)}</b>
+                <div><button class="btn small" onclick="quickPay(${i.id})">${icon('money','sm')}سداد الآن</button></div></div>
+            </div>`;
+          }).join('') +
+          (overdue.length > 6 ? `<button class="btn light small" style="margin-top:12px" onclick="show('finance')">
+            عرض كل المتأخرات (${overdue.length})</button>` : '')
+          : emptyState('checkCircle','لا متأخرات','كل الأقساط المستحقة مسددة حتى اليوم')}
+      </div>
+
+      <div class="card">
+        <h3>${icon('calendar')}عقود تنتهي قريبًا
+          ${(d.expiring || []).length ? `<span class="badge amber">${d.expiring.length}</span>` : ''}</h3>
+        ${(d.expiring || []).length ? d.expiring.slice(0,6).map(c => {
+            const left = daysUntil(c.end_date);
+            return `<div class="listrow">
+              <div class="avatar">${esc(initials(c.tenant_name))}</div>
+              <div class="grow"><b>${esc(c.tenant_name || '—')}</b>
+                <div class="muted small">${esc(c.unit_name || '')} · ينتهي <span class="ltr">${dstr(c.end_date)}</span></div></div>
+              <span class="badge ${left <= 14 ? 'red' : 'amber'}">${left === 0 ? 'ينتهي اليوم' : 'بعد ' + left + ' يوم'}</span>
+            </div>`;
+          }).join('') +
+          (can('tenants') ? `<button class="btn light small" style="margin-top:12px" onclick="show('tenants')">مراجعة العقود للتجديد</button>` : '')
+          : emptyState('calendar','لا عقود تنتهي قريبًا','لا عقود تنتهي خلال الستين يومًا القادمة')}
+      </div>
+
+      <div class="card">
+        <h3>${icon('door')}وحدات شاغرة جاهزة للإيجار
+          ${vacant.length ? `<span class="badge gold">${vacant.length}</span>` : ''}</h3>
+        ${vacant.length ? `<div class="units">${vacant.slice(0,12).map(u =>
+            `<button class="unitbtn free" data-record="units-${u.id}"
+              title="إنشاء عقد لهذه الوحدة" aria-label="إنشاء عقد لوحدة ${esc(u.name)} في ${esc(u.property_name || '')}"
+              ${can('tenants') ? `onclick="openForm('contracts',null,{unit_id:${u.id}})"` : `onclick="show('properties')"`}>
+              ${esc(u.name)}<small>${esc(u.property_name || '')}${u.rent ? ' · ' + money(u.rent) : ''}</small></button>`).join('')}</div>
+            <p class="muted small" style="margin:10px 0 0">اضغط أي وحدة لبدء عقد جديد عليها مباشرة.</p>`
+          : emptyState('door','لا وحدات شاغرة','كل الوحدات مؤجرة أو محجوزة حاليًا')}
+      </div>
+    </div>
+
+    <h2 style="margin:22px 0 12px">إشغال الوحدات حسب العقار</h2>
+    ${Object.keys(byProperty).length ? Object.entries(byProperty).map(([name, us]) => {
+        const free = us.filter(u => u.status === 'متاحة').length;
+        const rent = us.filter(u => u.status === 'مؤجرة').length;
+        const pct = us.length ? Math.round(rent / us.length * 100) : 0;
+        return `<div class="card">
+          <div class="row"><b style="font-size:19px">${esc(name)}</b>
+            <span class="badge ${free ? 'gold' : ''}">${free ? free + ' متاحة للإيجار' : 'مؤجر بالكامل'}</span>
+            <span class="muted small">${rent} من ${us.length} مؤجرة</span><span class="spacer"></span>
+            <b>${pct}%</b></div>
+          <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"
+            aria-label="إشغال ${esc(name)} ${pct}%"><i style="width:${pct}%"></i></div>
+          <div class="units">${us.map(u => `<button
+            class="unitbtn ${u.status === 'متاحة' ? 'free' : u.status === 'محجوزة' ? 'reserved' : u.status === 'صيانة' ? 'maint' : ''}"
+            data-record="units-${u.id}"
+            title="${esc(u.type || '')} — ${esc(u.status)}${u.rent ? ' — ' + money(u.rent) + '/شهر' : ''}"
+            aria-label="وحدة ${esc(u.name)}، ${esc(u.status)}"
+            onclick="${u.status === 'متاحة' && can('tenants') ? `openForm('contracts',null,{unit_id:${u.id}})` : `show('properties')`}">
+            ${esc(u.name)}<small>${esc(u.status)}</small></button>`).join('')}</div>
+        </div>`;
+      }).join('') + `<div class="legend">
+        <span><i style="background:var(--green-800)"></i>مؤجرة</span>
+        <span><i style="background:#fff"></i>متاحة</span>
+        <span><i style="background:var(--amber-bg);border-color:var(--gold-500)"></i>محجوزة</span>
+        <span><i style="background:var(--purple-bg);border-color:var(--purple)"></i>صيانة</span></div>`
+      : `<div class="card">${emptyState('building','لا توجد وحدات بعد','ابدأ بإضافة عقار ثم وحداته لتظهر هنا حالة الإشغال',
+          can('properties') ? `<button class="btn" onclick="show('properties')">${icon('plus')}إضافة عقار</button>` : '')}</div>`}`;
+},
+
+/* ---------- العقارات والوحدات ---------- */
+async properties(){
+  const q = archQ('properties');
+  const [props, units] = await Promise.all([api('/api/properties' + q), api('/api/units' + q)]);
+  registerRows('properties', props); registerRows('units', units);
+  cache.properties = props; cache.units = units;
+  viewData.props = props; viewData.units = units;
+  $('#content').innerHTML = `
+    <div class="toolbar noprint">
+      <button class="btn" onclick="openForm('properties')">${icon('plus')}إضافة عقار</button>
+      <button class="btn light" onclick="openForm('units')">${icon('plus')}إضافة وحدة</button>
+      <span class="spacer"></span>${archivedToggle('properties')}
+    </div>
+    ${filterBar('props','ابحث باسم عقار أو وحدة أو حي أو صك أو عداد…',['متاحة','مؤجرة','محجوزة','صيانة'],'renderPropsList')}
+    <div id="propsList"></div>`;
+  renderPropsList();
+},
+
+/* ---------- المستأجرون والعقود ---------- */
+async tenants(){
+  const q = archQ('tenants');
+  const [tenants, contracts] = await Promise.all([api('/api/tenants' + q), api('/api/contracts' + q)]);
+  registerRows('tenants', tenants); registerRows('contracts', contracts);
+  cache.tenants = tenants;
+  viewData.tenants = tenants; viewData.contracts = contracts;
+  $('#content').innerHTML = `
+    <div class="toolbar noprint">
+      <button class="btn" onclick="openForm('contracts')">${icon('file')}عقد جديد</button>
+      <button class="btn light" onclick="openForm('tenants')">${icon('plus')}إضافة مستأجر</button>
+      <span class="spacer"></span>${archivedToggle('tenants')}
+    </div>
+    <div class="card"><h3>${icon('users')}المستأجرون <span class="badge gray plain" id="tenantsCount"></span></h3>
+      ${filterBar('tenants','ابحث باسم أو جوال أو هوية…',null,'renderTenantsList')}
+      <div id="tenantsList"></div></div>
+    <div class="card"><h3>${icon('file')}العقود <span class="badge gray plain" id="contractsCount"></span></h3>
+      ${filterBar('contracts','ابحث برقم عقد أو مستأجر أو وحدة…',['ساري','حجز','منتهي','إخلاء'],'renderContractsList')}
+      <div id="contractsList"></div></div>`;
+  renderTenantsList(); renderContractsList();
+},
+
+/* ---------- الأراضي ---------- */
+async lands(){
+  const lands = await api('/api/lands' + archQ('lands'));
+  registerRows('lands', lands); viewData.lands = lands;
+  $('#content').innerHTML = `
+    <div class="toolbar noprint">
+      <button class="btn" onclick="openForm('lands')">${icon('plus')}إضافة أرض</button>
+      <span class="spacer"></span>${archivedToggle('lands')}
+    </div>
+    <div class="card"><h3>${icon('land')}الأراضي <span class="badge gray plain" id="landsCount"></span></h3>
+      ${filterBar('lands','ابحث باسم أو صك أو مدينة أو حي…',['متاحة','مباعة','مؤجرة'],'renderLandsList')}
+      <div id="landsList"></div></div>`;
+  renderLandsList();
+},
+};
+
+/* ---------- عارضات القوائم (بحث/فلاتر فورية) ---------- */
+function renderPropsList(){
+  const box = $('#propsList'); if (!box) return;
+  const f = filters.props || {q:'', status:''};
+  const props = viewData.props || [], units = viewData.units || [];
+  const unitMatch = u => (!f.status || u.status === f.status) &&
+    matchQ(f.q, u.name, u.type, u.elec_meter, u.water_meter, u.property_name);
+  const cards = props.map(p => {
+    const pu = units.filter(u => u.property_id === p.id);
+    const shown = pu.filter(unitMatch);
+    const propMatch = matchQ(f.q, p.name, p.city, p.district, p.deed_number, p.type);
+    if ((f.q || f.status) && !shown.length && !(propMatch && !f.status)) return '';
+    const free = pu.filter(u => u.status === 'متاحة').length;
+    return `<div class="card" data-record="properties-${p.id}">
+      <div class="row">
+        <div class="avatar" style="border-radius:13px">${icon('building')}</div>
+        <div><b style="font-size:20px">${esc(p.name)}</b>
+          <div class="muted small">${[p.type, p.city, p.district, p.deed_number && ('صك ' + p.deed_number)].filter(Boolean).map(esc).join(' · ')}</div></div>
+        ${free ? `<span class="badge gold">${free} متاحة</span>` : pu.length ? '<span class="badge">مؤجر بالكامل</span>' : ''}
+        <span class="spacer"></span>
+        <button class="btn small light noprint" onclick="openForm('units',null,{property_id:${p.id}})">
+          ${icon('plus','sm')}وحدة هنا</button>
+        ${rowActions('properties', p)}
+      </div>
+      ${pu.length ? `<div class="units">${pu.map(u => `<button
+          class="unitbtn ${u.status === 'متاحة' ? 'free' : u.status === 'محجوزة' ? 'reserved' : u.status === 'صيانة' ? 'maint' : ''}"
+          title="${esc(u.type || '')} — ${esc(u.status)}" aria-label="وحدة ${esc(u.name)}، ${esc(u.status)}"
+          onclick="openForm('units',${u.id})">${esc(u.name)}<small>${esc(u.status)}</small></button>`).join('')}</div>` : ''}
+      <div style="margin-top:12px">${tbl(
+        ['الوحدة','النوع','الدور','الغرف','الإيجار الشهري','عداد كهرباء','عداد مياه','الحالة',''],
+        shown.map(u => [`<b data-record="units-${u.id}">${esc(u.name)}</b>`, esc(u.type || '—'), esc(u.floor || '—'),
+          u.rooms ?? '—', money(u.rent),
+          u.elec_meter ? `<span class="ltr">${esc(u.elec_meter)}</span>` : '—',
+          u.water_meter ? `<span class="ltr">${esc(u.water_meter)}</span>` : '—',
+          statusBadge(u.status), rowActions('units', u)]),
+        pu.length ? emptyState('search','لا وحدات مطابقة للفلتر','جرّب تغيير كلمة البحث أو الحالة')
+                  : emptyState('door','لا وحدات في هذا العقار بعد','أضف أول وحدة لتبدأ التأجير',
+                      `<button class="btn" onclick="openForm('units',null,{property_id:${p.id}})">${icon('plus')}إضافة وحدة</button>`))}
+      </div></div>`;
+  }).filter(Boolean);
+  const orphans = units.filter(u => !props.some(p => p.id === u.property_id)).filter(unitMatch);
+  if (orphans.length) cards.push(`<div class="card"><h3>${icon('door')}وحدات بدون عقار</h3>
+    ${tbl(['الوحدة','النوع','الإيجار الشهري','الحالة',''],
+      orphans.map(u => [`<b data-record="units-${u.id}">${esc(u.name)}</b>`, esc(u.type || '—'),
+        money(u.rent), statusBadge(u.status), rowActions('units', u)]))}</div>`);
+  box.innerHTML = cards.length ? cards.join('')
+    : `<div class="card">${(f.q || f.status)
+        ? emptyState('search','لا نتائج مطابقة','جرّب كلمة بحث أو حالة مختلفة')
+        : emptyState('building','لا توجد عقارات بعد','ابدأ بإضافة أول عقار، ثم أضف وحداته',
+            `<button class="btn" onclick="openForm('properties')">${icon('plus')}إضافة عقار</button>`)}</div>`;
+}
+function renderTenantsList(){
+  const box = $('#tenantsList'); if (!box) return;
+  const f = filters.tenants || {q:''};
+  const rows = (viewData.tenants || []).filter(t => matchQ(f.q, t.name, t.phone, t.national_id, t.email));
+  const cnt = $('#tenantsCount'); if (cnt) cnt.textContent = rows.length;
+  box.innerHTML = tbl(['المستأجر','الجوال','الهوية','البريد',''], rows.map(t => [
+    `<span data-record="tenants-${t.id}"><b>${esc(t.name)}</b></span>`,
+    t.phone ? `<a class="ltr" href="tel:${esc(t.phone)}">${esc(t.phone)}</a>` : '—',
+    t.national_id ? `<span class="ltr">${esc(t.national_id)}</span>` : '—',
+    t.email ? `<span class="ltr">${esc(t.email)}</span>` : '—',
+    `<div class="actions"><button class="btn small" onclick="statement(${t.id})">${icon('file','sm')}كشف حساب</button></div>` +
+      rowActions('tenants', t),
+  ]), f.q ? emptyState('search','لا مستأجرين مطابقين','جرّب اسمًا أو رقمًا آخر')
+          : emptyState('users','لا يوجد مستأجرون بعد','أضف مستأجرًا، أو أنشئه بسرعة من داخل نموذج العقد',
+              `<button class="btn" onclick="openForm('tenants')">${icon('plus')}إضافة مستأجر</button>`));
+}
+function renderContractsList(){
+  const box = $('#contractsList'); if (!box) return;
+  const f = filters.contracts || {q:'', status:''};
+  const rows = (viewData.contracts || []).filter(c =>
+    (!f.status || c.status === f.status) &&
+    matchQ(f.q, c.contract_number, c.tenant_name, c.unit_name));
+  const cnt = $('#contractsCount'); if (cnt) cnt.textContent = rows.length;
+  box.innerHTML = tbl(['رقم العقد','المستأجر','الوحدة','من','إلى','الإيجار السنوي','الدورة','الحالة',''],
+    rows.map(c => {
+      const left = daysUntil(c.end_date);
+      return [`<span data-record="contracts-${c.id}">${esc(c.contract_number || ('#' + c.id))}</span>`,
+        `<b>${esc(c.tenant_name || '—')}</b>`, esc(c.unit_name || '—'),
+        `<span class="ltr">${dstr(c.start_date)}</span>`,
+        `<span class="ltr">${dstr(c.end_date)}</span>` +
+          (c.status === 'ساري' && left !== null && left >= 0 && left <= 60
+            ? ` <span class="badge ${left <= 14 ? 'red' : 'amber'}">ينتهي بعد ${left} يوم</span>` : ''),
+        money(c.rent_amount), esc(c.payment_cycle || '—'), statusBadge(c.status),
+        `<div class="actions">${can('finance')
+          ? `<button class="btn small light" onclick="contractInstallments(${c.id})">${icon('calendar','sm')}الأقساط</button>` : ''}</div>` +
+          rowActions('contracts', c)];
+    }),
+    (f.q || f.status) ? emptyState('search','لا عقود مطابقة','جرّب تغيير البحث أو الحالة')
+      : emptyState('file','لا توجد عقود بعد','أنشئ عقدًا على وحدة متاحة وسيولّد البرنامج أقساطه تلقائيًا',
+          `<button class="btn" onclick="openForm('contracts')">${icon('plus')}عقد جديد</button>`));
+}
+function renderLandsList(){
+  const box = $('#landsList'); if (!box) return;
+  const f = filters.lands || {q:'', status:''};
+  const rows = (viewData.lands || []).filter(l =>
+    (!f.status || l.status === f.status) &&
+    matchQ(f.q, l.name, l.deed_number, l.city, l.district));
+  const cnt = $('#landsCount'); if (cnt) cnt.textContent = rows.length;
+  box.innerHTML = tbl(['الاسم','رقم الصك','المدينة','الحي','المساحة','السعر','الحالة',''],
+    rows.map(l => [`<b data-record="lands-${l.id}">${esc(l.name)}</b>`,
+      l.deed_number ? `<span class="ltr">${esc(l.deed_number)}</span>` : '—',
+      esc(l.city || '—'), esc(l.district || '—'),
+      l.area ? num(l.area).toLocaleString('en-US') + ' م²' : '—',
+      money(l.price), statusBadge(l.status || 'متاحة'), rowActions('lands', l)]),
+    (f.q || f.status) ? emptyState('search','لا أراضٍ مطابقة','جرّب تغيير البحث أو الحالة')
+      : emptyState('land','لا توجد أراضٍ بعد','أضف أرضًا مع رقم صكها ومساحتها وسعرها',
+          `<button class="btn" onclick="openForm('lands')">${icon('plus')}إضافة أرض</button>`));
+}
+
+/* ---------- المالية ---------- */
+VIEWS.finance = async function(){
+  const [inst, payments, expenses] = await Promise.all([
+    api('/api/installments?status=due'), api('/api/payments'),
+    api('/api/expenses' + archQ('finance'))]);
+  registerInst(inst); registerRows('expenses', expenses);
+  viewData.inst = inst; viewData.payments = payments; viewData.expenses = expenses;
+  const dueTotal = inst.reduce((s,i) => s + num(i.amount) - num(i.paid_amount), 0);
+  const overdue = inst.filter(i => daysUntil(i.due_date) < 0);
+  const overdueTotal = overdue.reduce((s,i) => s + num(i.amount) - num(i.paid_amount), 0);
+  const month = todayStr().slice(0,7);
+  const collectedMonth = payments.filter(p => dstr(p.paid_at).startsWith(month))
+    .reduce((s,p) => s + num(p.amount), 0);
+  $('#content').innerHTML = `
+    <div class="grid">
+      ${statCard('clock','مستحق حتى اليوم', money(dueTotal), inst.length + ' قسط بانتظار السداد', inst.length ? 'warn' : '')}
+      ${statCard('alert','منها متأخر', money(overdueTotal), overdue.length + ' قسط تجاوز تاريخ استحقاقه', overdue.length ? 'bad' : '')}
+      ${statCard('money','محصّل هذا الشهر', money(collectedMonth))}
+    </div>
+    <div class="toolbar noprint">
+      <button class="btn gold" onclick="quickPay()">${icon('money')}تسجيل سداد</button>
+      <button class="btn light" onclick="openForm('expenses')">${icon('plus')}إضافة مصروف</button>
+      <span class="spacer"></span>${archivedToggle('finance')}
+    </div>
+    <div class="card"><h3>${icon('clock')}أقساط مستحقة ومتأخرة <span class="badge ${inst.length ? 'amber' : 'gray'} plain" id="instCount"></span></h3>
+      ${filterBar('inst','ابحث بمستأجر أو وحدة…',['متأخر','مستحق اليوم','مسدد جزئيًا'],'renderInstList')}
+      <div id="instList"></div></div>
+    <div class="card"><h3>${icon('receipt')}آخر التحصيلات</h3>
+      ${filterBar('payments','ابحث برقم سند أو مستأجر أو وحدة…',null,'renderPaymentsList')}
+      <div id="paymentsList"></div></div>
+    <div class="card"><h3>${icon('receipt')}المصاريف <span class="badge gray plain" id="expensesCount"></span></h3>
+      ${filterBar('expenses','ابحث ببيان المصروف…',['صيانة','كهرباء ومياه','نظافة','إداري','أخرى'],'renderExpensesList')}
+      <div id="expensesList"></div></div>`;
+  renderInstList(); renderPaymentsList(); renderExpensesList();
+};
+function instState(i){
+  const late = daysUntil(i.due_date);
+  if (late < 0) return 'متأخر';
+  if (late === 0) return 'مستحق اليوم';
+  return 'مستحق';
+}
+function renderInstList(){
+  const box = $('#instList'); if (!box) return;
+  const f = filters.inst || {q:'', status:''};
+  const rows = (viewData.inst || []).filter(i => {
+    const st = instState(i);
+    const statusOk = !f.status || st === f.status ||
+      (f.status === 'مسدد جزئيًا' && num(i.paid_amount) > 0);
+    return statusOk && matchQ(f.q, i.tenant_name, i.unit_name, i.contract_number);
+  });
+  const cnt = $('#instCount'); if (cnt) cnt.textContent = rows.length;
+  box.innerHTML = tbl(['المستأجر','الوحدة','القسط','الاستحقاق','المبلغ','المتبقي','الحالة',''],
+    rows.map(i => {
+      const rem = num(i.amount) - num(i.paid_amount), late = daysUntil(i.due_date);
+      return [`<b>${esc(i.tenant_name || '—')}</b>`, esc(i.unit_name || '—'), i.seq,
+        `<span class="ltr ${late < 0 ? 'red' : ''}" style="${late < 0 ? 'font-weight:800' : ''}">${dstr(i.due_date)}</span>` +
+          (late < 0 ? `<div class="sub red">متأخر ${-late} يوم</div>` : late === 0 ? '<div class="sub">يستحق اليوم</div>' : ''),
+        money(i.amount), `<b>${money(rem)}</b>`,
+        statusBadge(late < 0 ? 'متأخر' : num(i.paid_amount) > 0 ? 'مسدد جزئيًا' : 'مستحق'),
+        `<div class="actions"><button class="btn small" onclick="quickPay(${i.id})">${icon('money','sm')}سداد</button></div>`];
+    }),
+    (f.q || f.status) ? emptyState('search','لا أقساط مطابقة','جرّب تغيير البحث أو الحالة')
+      : emptyState('checkCircle','لا أقساط مستحقة','كل المستحقات حتى اليوم مسددة'));
+}
+function renderPaymentsList(){
+  const box = $('#paymentsList'); if (!box) return;
+  const f = filters.payments || {q:''};
+  const rows = (viewData.payments || []).filter(p =>
+    matchQ(f.q, p.receipt_number, p.tenant_name, p.unit_name, p.method)).slice(0, 60);
+  box.innerHTML = tbl(['السند','المستأجر','الوحدة','التاريخ','المبلغ','الطريقة'],
+    rows.map(p => [esc(p.receipt_number || '—'), `<b>${esc(p.tenant_name || '—')}</b>`,
+      esc(p.unit_name || '—'), `<span class="ltr">${dstr(p.paid_at)}</span>`,
+      `<b>${money(p.amount)}</b>`, esc(p.method || '—')]),
+    f.q ? emptyState('search','لا تحصيلات مطابقة','جرّب رقم سند أو اسمًا آخر')
+        : emptyState('receipt','لا تحصيلات بعد','ستظهر هنا السدادات المسجلة مع أرقام سنداتها',
+            `<button class="btn gold" onclick="quickPay()">${icon('money')}تسجيل أول سداد</button>`));
+}
+function renderExpensesList(){
+  const box = $('#expensesList'); if (!box) return;
+  const f = filters.expenses || {q:'', status:''};
+  const rows = (viewData.expenses || []).filter(e =>
+    (!f.status || e.category === f.status) && matchQ(f.q, e.title, e.category, e.notes));
+  const cnt = $('#expensesCount'); if (cnt) cnt.textContent = rows.length;
+  const total = rows.reduce((s,e) => s + num(e.amount), 0);
+  box.innerHTML = tbl(['البيان','التاريخ','المبلغ','التصنيف',''],
+    rows.map(e => [`<b>${esc(e.title)}</b>${e.notes ? `<div class="sub">${esc(e.notes)}</div>` : ''}`,
+      `<span class="ltr">${dstr(e.expense_date)}</span>`, `<b>${money(e.amount)}</b>`,
+      e.category ? `<span class="badge gray plain">${esc(e.category)}</span>` : '—',
+      rowActions('expenses', e)]),
+    (f.q || f.status) ? emptyState('search','لا مصاريف مطابقة','جرّب تغيير البحث أو التصنيف')
+      : emptyState('receipt','لا مصاريف مسجلة','سجّل مصاريف الصيانة والخدمات لتظهر في صافي الشهر',
+          `<button class="btn" onclick="openForm('expenses')">${icon('plus')}إضافة مصروف</button>`)) +
+    (rows.length ? `<p class="muted" style="margin:12px 2px 0">إجمالي المعروض: <b style="color:var(--ink)">${money(total)}</b></p>` : '');
+}
+
+/* ---------- الصيانة والمهام ---------- */
+VIEWS.maintenance = async function(){
+  const q = archQ('maintenance');
+  const [maint, tasks] = await Promise.all([api('/api/maintenance' + q), api('/api/tasks' + q)]);
+  registerRows('maintenance', maint); registerRows('tasks', tasks);
+  viewData.maint = maint; viewData.tasks = tasks;
+  const open = maint.filter(m => m.status !== 'منتهي').length;
+  const openTasks = tasks.filter(t => t.status === 'مفتوحة').length;
+  $('#content').innerHTML = `
+    <div class="grid">
+      ${statCard('wrench','أعمال صيانة مفتوحة', open, 'من أصل ' + maint.length + ' عمل مسجل', open ? 'warn' : '')}
+      ${statCard('task','مهام مفتوحة', openTasks, 'متابعات لم تُنجز بعد', openTasks ? 'info' : '')}
+      ${statCard('money','تكلفة الصيانة المسجلة', money(maint.reduce((s,m) => s + num(m.cost), 0)))}
+    </div>
+    <div class="toolbar noprint">
+      <button class="btn" onclick="openForm('maintenance')">${icon('plus')}طلب صيانة</button>
+      <button class="btn light" onclick="openForm('tasks')">${icon('plus')}مهمة / ملاحظة</button>
+      <span class="spacer"></span>${archivedToggle('maintenance')}
+    </div>
+    <div class="card"><h3>${icon('wrench')}أعمال الصيانة <span class="badge gray plain" id="maintCount"></span></h3>
+      ${filterBar('maint','ابحث بوصف العمل أو الفريق…',['جديد','قيد التنفيذ','منتهي'],'renderMaintList')}
+      <div id="maintList"></div></div>
+    <div class="card"><h3>${icon('task')}المهام والملاحظات <span class="badge gray plain" id="tasksCount"></span></h3>
+      ${filterBar('tasks','ابحث بمهمة…',['مفتوحة','منتهية'],'renderTasksList')}
+      <div id="tasksList"></div></div>`;
+  renderMaintList(); renderTasksList();
+};
+function renderMaintList(){
+  const box = $('#maintList'); if (!box) return;
+  const f = filters.maint || {q:'', status:''};
+  const rows = (viewData.maint || []).filter(m =>
+    (!f.status || m.status === f.status) && matchQ(f.q, m.title, m.team, m.warehouse, m.notes));
+  const cnt = $('#maintCount'); if (cnt) cnt.textContent = rows.length;
+  box.innerHTML = tbl(['العمل','الفريق','المستودع','التكلفة','الحالة',''],
+    rows.map(m => [`<b>${esc(m.title)}</b>${m.notes ? `<div class="sub">${esc(m.notes)}</div>` : ''}`,
+      esc(m.team || '—'), esc(m.warehouse || '—'), money(m.cost), statusBadge(m.status),
+      rowActions('maintenance', m)]),
+    (f.q || f.status) ? emptyState('search','لا أعمال مطابقة','جرّب تغيير البحث أو الحالة')
+      : emptyState('wrench','لا أعمال صيانة','سجّل أول طلب صيانة وتابع حالته وتكلفته هنا',
+          `<button class="btn" onclick="openForm('maintenance')">${icon('plus')}طلب صيانة</button>`));
+}
+function renderTasksList(){
+  const box = $('#tasksList'); if (!box) return;
+  const f = filters.tasks || {q:'', status:''};
+  const rows = (viewData.tasks || []).filter(t =>
+    (!f.status || t.status === f.status) && matchQ(f.q, t.title, t.notes));
+  const cnt = $('#tasksCount'); if (cnt) cnt.textContent = rows.length;
+  box.innerHTML = tbl(['المهمة','الاستحقاق','الحالة',''],
+    rows.map(t => {
+      const late = t.status === 'مفتوحة' && daysUntil(t.due_date) < 0;
+      return [`<b>${esc(t.title)}</b>${t.notes ? `<div class="sub">${esc(t.notes)}</div>` : ''}`,
+        t.due_date ? `<span class="ltr ${late ? 'red' : ''}" style="${late ? 'font-weight:800' : ''}">${dstr(t.due_date)}</span>` +
+          (late ? `<div class="sub red">متأخرة ${relDays(t.due_date)}</div>` : `<div class="sub">${relDays(t.due_date)}</div>`) : '—',
+        statusBadge(t.status), rowActions('tasks', t)];
+    }),
+    (f.q || f.status) ? emptyState('search','لا مهام مطابقة','جرّب تغيير البحث أو الحالة')
+      : emptyState('task','لا مهام بعد','دوّن متابعاتك اليومية هنا حتى لا تضيع',
+          `<button class="btn" onclick="openForm('tasks')">${icon('plus')}مهمة جديدة</button>`));
+}
+
+/* ---------- التقارير ---------- */
+let reportState = null;
+VIEWS.reports = async function(){
+  const now = new Date();
+  const from = reportState?.from || new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0,10);
+  const to = reportState?.to || todayStr();
+  const pid = reportState?.property_id || '';
+  const props = await refOptions('properties').catch(() => []);
+  const exportKinds = [['tenants','المستأجرون','tenants'],['properties','العقارات','properties'],['units','الوحدات','properties'],
+    ['payments','التحصيلات','finance'],['expenses','المصاريف','finance']].filter(k => can(k[2]));
+  $('#content').innerHTML = `
+    <div class="card noprint">
+      <h3>${icon('filter')}فترة التقرير</h3>
+      <form id="reportForm">
+        <div class="row" style="align-items:flex-end">
+          <div style="flex:1;min-width:160px"><label for="rep-from">من تاريخ</label>
+            <input type="date" id="rep-from" value="${from}"></div>
+          <div style="flex:1;min-width:160px"><label for="rep-to">إلى تاريخ</label>
+            <input type="date" id="rep-to" value="${to}"></div>
+          <div style="flex:1;min-width:180px"><label for="rep-prop">العقار</label>
+            <select id="rep-prop"><option value="">جميع العقارات</option>
+              ${props.map(p => `<option value="${p.id}" ${String(p.id) === String(pid) ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+            </select></div>
+          <button class="btn" type="submit" id="repLoad">${icon('chart')}عرض التقرير</button>
+          <button class="btn light" type="button" id="repPrint">${icon('printer')}طباعة</button>
+        </div>
+        <p class="ferr" id="err-rep-to"></p>
+      </form>
+      ${exportKinds.length ? `<div class="row" style="margin-top:18px">
+        <span class="muted" style="font-weight:700">${icon('download','sm')} تصدير Excel (CSV):</span>
+        ${exportKinds.map(([k,label]) => `<a class="btn small light" href="/api/export/${k}">${icon('download','sm')}${label}</a>`).join('')}
+      </div>` : ''}
+    </div>
+    <div id="reportBody"></div>`;
+  $('#reportForm').addEventListener('submit', e => { e.preventDefault(); loadReport(); });
+  $('#repPrint').onclick = () => {
+    if (!reportState || !reportState.html){ toast('اعرض التقرير أولًا ثم اطبعه','info'); return; }
+    printHtml('تقرير الفترة', reportState.subtitle, reportState.html);
+  };
+  loadReport();
+};
+async function loadReport(){
+  const fromEl = $('#rep-from'), toEl = $('#rep-to'), pidEl = $('#rep-prop');
+  if (!fromEl) return;
+  const from = fromEl.value, to = toEl.value, pid = pidEl.value;
+  if (from && to && to < from){ setFieldError('rep-to','تاريخ النهاية قبل تاريخ البداية'); return; }
+  const btn = $('#repLoad'); busy(btn, true, 'جارٍ إعداد التقرير…');
+  $('#reportBody').innerHTML = skeletonView();
+  try {
+    const r = await api(`/api/reports?from=${from}&to=${to}${pid ? '&property_id=' + pid : ''}`);
+    const propName = pid ? (pidEl.options[pidEl.selectedIndex]?.textContent || '') : 'جميع العقارات';
+    const html = `
+      <div class="grid">
+        ${statCard('money','المحصّل في الفترة', money(r.totals.collected), (r.payments || []).length + ' عملية سداد')}
+        ${statCard('receipt','المصاريف في الفترة', money(r.totals.expenses), (r.expenses || []).length + ' مصروف', 'warn')}
+        ${statCard('trend','الصافي', money(num(r.totals.collected) - num(r.totals.expenses)),
+          num(r.totals.collected) - num(r.totals.expenses) < 0 ? 'المصاريف أعلى من المحصّل في هذه الفترة' : '',
+          num(r.totals.collected) - num(r.totals.expenses) < 0 ? 'bad' : '')}
+        ${statCard('alert','المتأخرات الحالية', money(r.totals.overdue),
+          (r.overdue || []).length + ' قسط متأخر', num(r.totals.overdue) > 0 ? 'bad' : '')}
+      </div>
+      <div class="card"><h3>${icon('receipt')}التحصيلات</h3>
+        ${tbl(['السند','المستأجر','الوحدة','العقار','التاريخ','المبلغ'],
+          (r.payments || []).map(p => [esc(p.receipt_number || '—'), `<b>${esc(p.tenant_name || '—')}</b>`,
+            esc(p.unit_name || '—'), esc(p.property_name || '—'),
+            `<span class="ltr">${dstr(p.paid_at)}</span>`, `<b>${money(p.amount)}</b>`]),
+          emptyState('receipt','لا تحصيلات في هذه الفترة','جرّب توسيع الفترة أو تغيير العقار'))}</div>
+      <div class="card"><h3>${icon('receipt')}المصاريف</h3>
+        ${tbl(['البيان','العقار','التاريخ','المبلغ'],
+          (r.expenses || []).map(e => [`<b>${esc(e.title)}</b>`, esc(e.property_name || '—'),
+            `<span class="ltr">${dstr(e.expense_date)}</span>`, `<b>${money(e.amount)}</b>`]),
+          emptyState('receipt','لا مصاريف في هذه الفترة',''))}</div>
+      <div class="card"><h3>${icon('alert')}المتأخرات الحالية</h3>
+        ${tbl(['المستأجر','الوحدة','الاستحقاق','المتبقي'],
+          (r.overdue || []).map(i => [`<b>${esc(i.tenant_name || '—')}</b>`, esc(i.unit_name || '—'),
+            `<span class="ltr red" style="font-weight:800">${dstr(i.due_date)}</span>`,
+            `<b>${money(num(i.amount) - num(i.paid_amount))}</b>`]),
+          emptyState('checkCircle','لا متأخرات حاليًا',''))}</div>`;
+    reportState = {from, to, property_id:pid, html,
+      subtitle:`من ${from} إلى ${to} · ${propName}`};
+    $('#reportBody').innerHTML = html;
+  } catch(e){
+    $('#reportBody').innerHTML = `<div class="errbox">${icon('alert','lg')}<div style="flex:1">
+      <b>تعذر إعداد التقرير</b><div>${esc(e.message)}</div></div></div>`;
+  } finally { busy(btn, false); }
+}
+
+/* ---------- الإعدادات ---------- */
+VIEWS.settings = async function(){
+  if (ME.role !== 'admin'){
+    $('#content').innerHTML = `<div class="card">${emptyState('shield','الإعدادات للمدير فقط',
+      'تقدر تغيّر كلمة سرك من القائمة الجانبية، وباقي الإعدادات يديرها مدير النظام')}</div>`;
+    return;
+  }
+  const [users, audit] = await Promise.all([api('/api/users'), api('/api/audit').catch(() => [])]);
+  registerRows('users', users);
+  viewData.users = users; viewData.audit = audit;
+  const importKinds = [['tenants','المستأجرون'],['properties','العقارات'],['units','الوحدات'],['lands','الأراضي']];
+  $('#content').innerHTML = `
+    <div class="card"><h3>${icon('users')}المستخدمون والصلاحيات</h3>
+      ${filterBar('users','ابحث باسم أو اسم مستخدم…',null,'renderUsersList')}
+      <div id="usersList"></div>
+      <button class="btn" style="margin-top:16px" onclick="editUser(null)">${icon('plus')}إضافة مستخدم</button>
+    </div>
+    <div class="card"><h3>${icon('upload')}الاستيراد من Excel (CSV)</h3>
+      <p class="muted" style="margin-top:0">نزّل القالب، املأه في Excel، احفظه بصيغة CSV ثم ارفعه هنا.</p>
+      ${importKinds.map(([k,label]) => `<div class="row" style="margin-bottom:12px">
+        <b style="min-width:105px">${label}</b>
+        <a class="btn small light" href="/api/import-template/${k}">${icon('download','sm')}القالب</a>
+        <input type="file" id="imp-${k}" accept=".csv" style="max-width:270px;flex:1;min-width:190px"
+          aria-label="ملف استيراد ${label}">
+        <button class="btn small" id="impBtn-${k}" onclick="doImport('${k}')">${icon('upload','sm')}استيراد</button>
+      </div><p class="ferr" id="err-imp-${k}"></p>`).join('')}
+    </div>
+    <div class="card"><h3>${icon('database')}النسخة الاحتياطية</h3>
+      <div class="row">
+        <a class="btn" href="/api/backup">${icon('download')}تنزيل نسخة احتياطية كاملة</a>
+        <input type="file" id="restore-file" accept=".json" style="max-width:270px;flex:1;min-width:190px"
+          aria-label="ملف النسخة الاحتياطية للاستعادة">
+        <button class="btn light" id="restoreBtn" onclick="doRestore()">${icon('restore')}استعادة نسخة</button>
+      </div>
+      <p class="ferr" id="err-restore-file"></p>
+      <p class="muted small" style="margin-bottom:0">${icon('alert','sm')}
+        الاستعادة تستبدل البيانات الحالية بالكامل — نزّل نسخة احتياطية قبلها احتياطًا.</p>
+    </div>
+    <div class="card"><h3>${icon('spark')}بيانات تجريبية</h3>
+      <p class="muted" style="margin-top:0">لو حابب تجرّب البرنامج ببيانات جاهزة (عمارات ووحدات ومستأجرون وعقود).</p>
+      <button class="btn light" id="seedBtn" onclick="seedDemo()">${icon('spark')}إضافة بيانات تجريبية</button>
+    </div>
+    <div class="card"><h3>${icon('file')}سجل التدقيق</h3>
+      ${filterBar('audit','ابحث بمستخدم أو عملية أو قسم…',null,'renderAuditList')}
+      <div id="auditList"></div>
+    </div>`;
+  renderUsersList(); renderAuditList();
+};
+function renderUsersList(){
+  const box = $('#usersList'); if (!box) return;
+  const f = filters.users || {q:''};
+  const rows = (viewData.users || []).filter(u => matchQ(f.q, u.name, u.username, u.role));
+  box.innerHTML = tbl(['المستخدم','اسم الدخول','الدور','الحالة','الأقسام المتاحة',''],
+    rows.map(u => {
+      const perms = u.permissions || {};
+      const secs = u.role === 'admin' ? 'كل الأقسام'
+        : SECTIONS.filter(([s]) => perms[s]).map(([,label]) => label).join('، ') || 'لا أقسام';
+      return [`<b>${esc(u.name || '—')}</b>`, `<span class="ltr">${esc(u.username)}</span>`,
+        u.role === 'admin' ? '<span class="badge gold plain">مدير</span>' : '<span class="badge gray plain">مستخدم</span>',
+        u.active ? '<span class="badge">مفعّل</span>' : '<span class="badge red">موقوف</span>',
+        `<span class="small muted">${esc(secs)}</span>`,
+        `<div class="actions"><button class="btn small light" onclick="editUser(${u.id})"
+          aria-label="تعديل صلاحيات ${esc(u.name || u.username)}">${icon('shield','sm')}الصلاحيات</button></div>`];
+    }),
+    f.q ? emptyState('search','لا مستخدمين مطابقين','') : emptyState('users','لا مستخدمون بعد',''));
+}
+const AUDIT_ACTION = {create:'إضافة', update:'تعديل', delete:'حذف', archive:'أرشفة', restore:'استعادة',
+  login:'تسجيل دخول', payment:'سداد', import:'استيراد', 'seed-demo':'بيانات تجريبية',
+  'change-password':'تغيير كلمة سر'};
+function renderAuditList(){
+  const box = $('#auditList'); if (!box) return;
+  const f = filters.audit || {q:''};
+  const rows = (viewData.audit || []).filter(a =>
+    matchQ(f.q, a.username, AUDIT_ACTION[a.action] || a.action, ENTITY_LABEL[a.entity] || a.entity, a.reason)).slice(0, 80);
+  box.innerHTML = tbl(['الوقت','المستخدم','العملية','القسم','السبب'],
+    rows.map(a => [`<span class="ltr">${dstr(a.created_at)}</span>`, esc(a.username || '—'),
+      esc(AUDIT_ACTION[a.action] || a.action || '—'),
+      esc(ENTITY_LABEL[a.entity] || a.entity || '—'), esc(a.reason || '—')]),
+    f.q ? emptyState('search','لا سجلات مطابقة','') : emptyState('file','سجل التدقيق فارغ',''));
+}
+function editUser(id){
+  const u = id ? (ROWS.users || {})[id] : null;
+  const perms = (u && u.permissions) || {};
+  openModal(mhead('shield', u ? 'تعديل مستخدم' : 'إضافة مستخدم',
+      u ? u.username : 'حدد بيانات الدخول والأقسام المتاحة له') + `
+    <form id="userForm" novalidate>
+      ${u ? '' : `<div class="formgrid">
+        <div class="field"><label for="u-username">اسم المستخدم <span class="req">*</span></label>
+          <input id="u-username" dir="ltr" style="text-align:left" autocomplete="off"><p class="ferr" id="err-u-username"></p></div>
+        <div class="field"><label for="u-password">كلمة السر <span class="req">*</span></label>
+          <input id="u-password" type="password" autocomplete="new-password">
+          <div class="hint">8 أحرف على الأقل</div><p class="ferr" id="err-u-password"></p></div>
+      </div>`}
+      <div class="formgrid">
+        <div class="field"><label for="u-name">الاسم</label>
+          <input id="u-name" value="${esc(u ? u.name || '' : '')}"><p class="ferr" id="err-u-name"></p></div>
+        <div class="field"><label for="u-role">الدور</label>
+          <select id="u-role">
+            <option value="user" ${u && u.role === 'user' ? 'selected' : ''}>مستخدم (صلاحيات محددة)</option>
+            <option value="admin" ${u && u.role === 'admin' ? 'selected' : ''}>مدير (كل الصلاحيات)</option>
+          </select></div>
+      </div>
+      <div class="field"><label>الأقسام المتاحة</label>
+        <div class="permgrid" id="permGrid">
+          ${SECTIONS.map(([s,label,ic]) => `<label>
+            <input type="checkbox" id="perm-${s}" ${perms[s] ? 'checked' : ''}>${icon(ic,'sm')}${label}</label>`).join('')}
+        </div>
+        <div class="hint" id="permHint">المدير يصل لكل الأقسام تلقائيًا مهما كانت هذه الخيارات.</div>
+      </div>
+      ${u ? `<div class="field"><label class="chk" style="display:inline-flex">
+          <input type="checkbox" id="u-active" ${u.active ? 'checked' : ''}>الحساب مفعّل</label></div>
+        <div class="field"><label for="u-password">كلمة سر جديدة (اختياري)</label>
+          <input id="u-password" type="password" autocomplete="new-password"
+            placeholder="اتركها فارغة للإبقاء على الحالية"><p class="ferr" id="err-u-password"></p></div>` : ''}
+      <div class="mfoot">
+        <button class="btn" type="submit" id="userSave">${icon('save')}حفظ المستخدم</button>
+        <button class="btn light" type="button" onclick="closeModal()">إلغاء</button>
+      </div>
+    </form>`);
+  const syncPerms = () => {
+    const isAdmin = $('#u-role').value === 'admin';
+    $$('#permGrid input').forEach(c => c.disabled = isAdmin);
+    $('#permGrid').style.opacity = isAdmin ? '.45' : '1';
+  };
+  $('#u-role').addEventListener('change', syncPerms); syncPerms();
+  $('#userForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#userSave'); if (btn.disabled) return;
+    const permissions = {};
+    SECTIONS.forEach(([s]) => permissions[s] = document.getElementById('perm-' + s).checked);
+    if (!u){
+      if (!$('#u-username').value.trim()){ setFieldError('u-username','أدخل اسم المستخدم'); return; }
+      if ($('#u-password').value.length < 8){ setFieldError('u-password','كلمة السر 8 أحرف على الأقل'); return; }
+    } else if ($('#u-password').value && $('#u-password').value.length < 8){
+      setFieldError('u-password','كلمة السر 8 أحرف على الأقل'); return;
+    }
+    busy(btn, true);
+    try {
+      if (u){
+        const body = {name:$('#u-name').value.trim(), role:$('#u-role').value, permissions,
+          active:$('#u-active').checked};
+        if ($('#u-password').value) body.password = $('#u-password').value;
+        await api('/api/users/' + u.id, {method:'PUT', body});
+      } else {
+        await api('/api/users', {method:'POST', body:{
+          username:$('#u-username').value.trim(), password:$('#u-password').value,
+          name:$('#u-name').value.trim(), role:$('#u-role').value, permissions}});
+      }
+      closeModal(); toast('تم حفظ المستخدم بنجاح'); refresh();
+    } catch(err){
+      if (!applyServerError(err, false)) toast(err.message, 'error');
+    } finally { busy(btn, false); }
+  });
+}
+async function doImport(kind){
+  const input = document.getElementById('imp-' + kind);
+  const btn = document.getElementById('impBtn-' + kind);
+  const f = input.files[0];
+  if (!f){ setFieldError('imp-' + kind, 'اختر ملف CSV أولًا'); input.focus(); return; }
+  if (btn.disabled) return;
+  busy(btn, true, 'جارٍ الاستيراد…');
+  try {
+    const csv = await f.text();
+    const r = await api('/api/import/' + kind, {method:'POST', body:{csv}});
+    cache = {};
+    toast(`تم استيراد ${r.inserted} سجل` + (r.skipped ? ` وتخطي ${r.skipped} صف ناقص` : ''),
+      r.inserted ? 'success' : 'info');
+    refresh();
+  } catch(e){ toast(e.message,'error'); busy(btn, false); }
+}
+async function doRestore(){
+  const input = $('#restore-file'), f = input.files[0];
+  if (!f){ setFieldError('restore-file','اختر ملف النسخة الاحتياطية أولًا'); input.focus(); return; }
+  const ok = await confirmDialog({danger:true, icon:'database', title:'استعادة نسخة احتياطية؟',
+    body:`سيتم استبدال <b>كل البيانات الحالية</b> بمحتوى الملف <b>${esc(f.name)}</b>. هذا الإجراء لا يمكن التراجع عنه.`,
+    confirmLabel:'نعم، استعد النسخة'});
+  if (!ok) return;
+  const btn = $('#restoreBtn'); busy(btn, true, 'جارٍ الاستعادة…');
+  try {
+    const data = JSON.parse(await f.text());
+    await api('/api/restore', {method:'POST', body:data});
+    cache = {}; toast('تمت الاستعادة بنجاح'); refresh();
+  } catch(e){
+    toast(e instanceof SyntaxError ? 'الملف ليس نسخة احتياطية صالحة' : e.message, 'error');
+    busy(btn, false);
+  }
+}
+async function seedDemo(){
+  const ok = await confirmDialog({icon:'spark', title:'إضافة بيانات تجريبية؟',
+    body:'ستُضاف عمارات ووحدات ومستأجرون وعقود تجريبية إلى بياناتك الحالية للتجربة والتعلم.',
+    confirmLabel:'إضافة البيانات'});
+  if (!ok) return;
+  const btn = $('#seedBtn'); busy(btn, true, 'جارٍ الإضافة…');
+  try {
+    await api('/api/seed-demo', {method:'POST', body:{}});
+    cache = {}; toast('تمت إضافة البيانات التجريبية'); show('dashboard');
+  } catch(e){ toast(e.message,'error'); busy(btn, false); }
+}
+
+/* ================= بدء التشغيل ================= */
+boot();
+</script>
+</body>
+</html>
