@@ -1,0 +1,29 @@
+# إعداد النشر على Render (Blueprint): خدمة ويب من Dockerfile + قاعدة PostgreSQL
+services:
+  - type: web
+    name: amlak
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: amlak-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+
+databases:
+  - name: amlak-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "16"
